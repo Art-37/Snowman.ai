@@ -21,8 +21,11 @@ SIR.screens.plan = (function () {
   function renderDrawer() {
     const selectedId = SIR.state.get('selectedCreatorId');
     const c = SIR.data.creators.find((item) => item.id === selectedId) || SIR.data.creators[0];
+    const selectedIndex = SIR.data.creators.findIndex((item) => item.id === c.id) + 1;
 
     document.getElementById('drawer-name').textContent = c.name;
+    document.getElementById('drawer-index').textContent =
+      `Selected creator ${String(selectedIndex).padStart(2, '0')}`;
     document.getElementById('drawer-meta').textContent =
       `${c.followers} followers · ${c.posts} ${c.posts === 1 ? 'post' : 'posts'} · ${c.amountLabel}`;
     document.getElementById('drawer-risk-badge').innerHTML = renderRiskBadge(c.risk);
@@ -144,7 +147,7 @@ SIR.screens.plan = (function () {
         const widthPct = ((c.high - c.low) / maxScale) * 100;
         const expPct = (c.exp / maxScale) * 100;
         return `
-          <div role="button" tabindex="0" data-row-id="${c.id}" aria-pressed="${isSel}" class="creator-row grid grid-cols-[minmax(160px,2fr)_100px_56px_100px_112px_minmax(190px,2.2fr)] gap-md items-center px-md py-md cursor-pointer ${isSel ? 'bg-panel' : 'hover:bg-panel/50'} ${removed ? 'opacity-45' : ''} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-clay">
+          <div role="button" tabindex="0" data-row-id="${c.id}" aria-pressed="${isSel}" class="creator-row grid grid-cols-[minmax(160px,2fr)_100px_56px_100px_112px_minmax(190px,2.2fr)] gap-md items-center px-md py-md cursor-pointer ${isSel ? 'bg-panel plan-row-selected' : 'hover:bg-panel/50'} ${removed ? 'opacity-45' : ''} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-clay">
             <div class="flex items-center gap-sm min-w-0">
               <span class="w-xs h-md rounded-full ${c.colorClass} shrink-0" aria-hidden="true"></span>
               <span class="font-body text-title-md text-on-surface truncate ${removed ? 'line-through' : ''}">${c.name}</span>

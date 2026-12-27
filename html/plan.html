@@ -56,10 +56,10 @@
       <main class="flex-1 min-w-0 px-xl py-lg pb-3xl flex flex-col gap-lg">
 
         <!-- Plan Heading + Stance Control (Asymmetric Editorial Summary) -->
-        <section aria-labelledby="plan-heading" class="flex flex-wrap items-end justify-between gap-xl pb-md border-b border-divider">
+        <section aria-labelledby="plan-heading" id="plan-summary" class="plan-summary flex flex-wrap items-end justify-between gap-xl rounded-2xl border border-divider bg-panel p-lg">
           <div class="flex flex-wrap items-end gap-2xl">
             <div class="flex flex-col gap-xs">
-              <span class="font-mono text-mono-sm text-muted uppercase tracking-wider">Planned creator spend</span>
+              <span class="font-mono text-mono-sm text-clay uppercase tracking-wider">Recommended allocation</span>
               <h1 id="plan-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-[36px] leading-none text-on-surface tabular-nums">
                 <span id="planned-total-text">₹9,72,000 of ₹10,00,000 planned</span>
               </h1>
@@ -70,7 +70,7 @@
               </p>
             </div>
 
-            <div class="border-l border-divider pl-lg flex flex-col gap-xs">
+            <div class="border-l-2 border-sage pl-lg flex flex-col gap-xs">
               <span class="font-headline text-[32px] leading-none text-sage tabular-nums" id="expected-views-summary">11.0L expected views</span>
               <span class="font-mono text-mono-sm text-muted tabular-nums">6.9L low – 16.9L high</span>
             </div>
@@ -105,8 +105,8 @@
         </section>
 
         <!-- Wide Segmented Budget Bar -->
-        <section aria-label="Budget allocation bar" class="flex flex-col gap-xs">
-          <div id="budget-bar" class="w-full h-md border border-divider rounded-full overflow-hidden flex gap-px p-px">
+        <section aria-label="Budget allocation bar" class="budget-section flex flex-col gap-sm rounded-xl border border-divider bg-panel/60 p-md">
+          <div id="budget-bar" class="w-full h-[18px] border border-divider/80 rounded-full overflow-hidden flex gap-px p-px">
             <!-- Segments injected by JS -->
           </div>
           <div class="flex items-center justify-between text-label-sm font-label text-muted">
@@ -210,6 +210,7 @@
       <aside id="creator-drawer" aria-label="Selected creator details" class="w-full lg:w-[400px] shrink-0 bg-surface border-t lg:border-t-0 lg:border-l border-divider p-lg flex flex-col gap-lg">
         <header class="flex items-start justify-between gap-md pb-md border-b border-divider">
           <div class="flex flex-col gap-xs">
+            <span id="drawer-index" class="font-mono text-mono-sm text-clay uppercase tracking-wider">Selected creator 01</span>
             <h2 id="drawer-name" class="font-headline text-headline-md text-on-surface">Neha Strength Lab</h2>
             <p id="drawer-meta" class="font-mono text-mono-sm text-muted tabular-nums">14,00,000 followers · 1 post · ₹3,00,000</p>
             <div id="drawer-risk-badge" class="mt-xs"></div>

@@ -44,8 +44,8 @@ SIR.screens.building = (function () {
   }
 
   function highlightDisagreement(active) {
-    laneIntel.classList.toggle('bg-panel', active);
-    laneAuditor.classList.toggle('bg-panel', active);
+    laneIntel.classList.toggle('bg-raised', active);
+    laneAuditor.classList.toggle('bg-raised', active);
     document.getElementById('intel-disagree-row').classList.toggle('bg-raised', active);
     document.getElementById('auditor-disagree-row').classList.toggle('bg-raised', active);
     disagreementBox.hidden = !active;
