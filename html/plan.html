@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan — Snowman.ai</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+  <!-- Tailwind & Theme Config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../js/tailwind-config.js"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/transitions.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body data-theme="dark" data-palette="sand" class="bg-surface text-on-surface font-body antialiased selection:bg-clay selection:text-on-clay">
+  <div id="screen-plan" data-screen="plan" class="screen-view min-h-screen flex flex-col">
+
+    <!-- Slim Top Bar -->
+    <header class="border-b border-divider px-xl py-sm">
+      <div class="w-full flex flex-wrap items-center justify-between gap-sm md:gap-lg">
+        <div class="flex items-center gap-md">
+          <a href="brief.html" class="font-headline text-title-md text-on-surface tracking-tight hover:opacity-80">Snowman.ai</a>
+          <span class="text-divider" aria-hidden="true">/</span>
+          <span class="font-accent text-accent-md text-ochre">Hostel Fitness Starter Kit</span>
+        </div>
+
+        <nav aria-label="Campaign steps" class="flex items-center gap-xs">
+          <a href="brief.html" class="px-md py-xs text-label-md font-label text-muted hover:text-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Brief</a>
+          <span class="text-divider" aria-hidden="true">/</span>
+          <a href="plan.html" aria-current="page" class="px-md py-xs border-b-2 border-clay text-label-md font-label text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Plan</a>
+          <span class="text-divider" aria-hidden="true">/</span>
+          <a href="approval.html" class="px-md py-xs text-label-md font-label text-muted hover:text-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Approval</a>
+        </nav>
+
+        <div class="flex items-center gap-md">
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="font-mono text-mono-sm text-muted whitespace-nowrap">
+            <span data-design-text-token="label-sm">Sample data</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace: Plan Column + Right Drawer -->
+    <div class="flex-1 flex flex-col lg:flex-row">
+      <main class="flex-1 min-w-0 px-xl py-lg pb-3xl flex flex-col gap-lg">
+
+        <!-- Plan Heading + Stance Control (Asymmetric Editorial Summary) -->
+        <section aria-labelledby="plan-heading" class="flex flex-wrap items-end justify-between gap-xl pb-md border-b border-divider">
+          <div class="flex flex-wrap items-end gap-2xl">
+            <div class="flex flex-col gap-xs">
+              <span class="font-mono text-mono-sm text-muted uppercase tracking-wider">Planned creator spend</span>
+              <h1 id="plan-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-[36px] leading-none text-on-surface tabular-nums">
+                <span id="planned-total-text">₹9,72,000 of ₹10,00,000 planned</span>
+              </h1>
+              <p class="font-body text-body-sm text-muted tabular-nums">
+                <span id="unspent-text">₹28,000 unspent</span>
+                <span class="mx-sm text-divider" aria-hidden="true">·</span>
+                <span id="creator-count-text">7 creators selected</span>
+              </p>
+            </div>
+
+            <div class="border-l border-divider pl-lg flex flex-col gap-xs">
+              <span class="font-headline text-[32px] leading-none text-sage tabular-nums" id="expected-views-summary">11.0L expected views</span>
+              <span class="font-mono text-mono-sm text-muted tabular-nums">6.9L low – 16.9L high</span>
+            </div>
+          </div>
+
+          <!-- Cautious / Balanced / Bold Control -->
+          <div class="flex flex-col items-end gap-xs">
+            <div role="group" aria-label="Risk stance" class="inline-flex items-center gap-xs">
+              <button type="button" data-stance="cautious" class="stance-btn px-md py-xs rounded-full font-label text-label-md text-muted hover:text-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Cautious</button>
+              <button type="button" data-stance="balanced" aria-pressed="true" class="stance-btn px-md py-xs rounded-full bg-secondary text-on-secondary font-label text-label-md transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Balanced</button>
+              <button type="button" data-stance="bold" class="stance-btn px-md py-xs rounded-full font-label text-label-md text-muted hover:text-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Bold</button>
+            </div>
+            <div id="stance-preview-bar" hidden class="panel-animate flex items-center gap-sm text-body-sm text-on-surface border-l-2 border-ochre pl-md py-xs">
+              <span id="stance-preview-msg" class="text-muted">Previewing Cautious: replaces Outdoor Iron (High) with two low-risk fitness channels.</span>
+              <button type="button" id="apply-stance-btn" class="font-label text-label-sm text-clay hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-clay">Apply</button>
+              <button type="button" id="cancel-stance-btn" class="font-label text-label-sm text-muted hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-clay">Cancel</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Before & After Summary Banner (shown after "Cut the budget to ₹6,00,000") -->
+        <section id="budget-cut-summary" hidden aria-live="polite" class="panel-animate border-l-2 border-clay pl-md py-xs flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Budget reduced to ₹6,00,000 — before and after</span>
+            <p class="font-body text-body-sm text-muted tabular-nums">
+              Planned spend: ₹9,72,000 → ₹5,88,000 (₹12,000 unspent). Removed 3 creators (Outdoor Iron, Campus Everyday, Protein Peers). Expected views: 11.0L → 7.4L.
+            </p>
+          </div>
+          <button type="button" id="undo-cut-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-xs px-md py-xs rounded-full border border-divider text-on-surface font-body text-label-md hover:border-clay transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">
+            <span data-design-text-token="label-md">Undo</span>
+          </button>
+        </section>
+
+        <!-- Wide Segmented Budget Bar -->
+        <section aria-label="Budget allocation bar" class="flex flex-col gap-xs">
+          <div id="budget-bar" class="w-full h-md border border-divider rounded-full overflow-hidden flex gap-px p-px">
+            <!-- Segments injected by JS -->
+          </div>
+          <div class="flex items-center justify-between text-label-sm font-label text-muted">
+            <span>Each segment reflects share of ₹10,00,000 total budget. Hover to highlight creator.</span>
+            <div class="flex items-center gap-md font-mono text-mono-sm">
+              <span class="text-sage">● Low risk</span>
+              <span class="text-ochre">◆ Medium risk</span>
+              <span class="text-brick">▲ High risk</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Creator List Table (thin dividers instead of card boxes) -->
+        <section aria-label="Selected creators" class="border-t border-divider overflow-x-auto">
+          <div class="min-w-[820px]">
+            <div class="grid grid-cols-[minmax(160px,2fr)_100px_56px_100px_112px_minmax(190px,2.2fr)] gap-md px-md py-sm border-b border-divider text-label-sm font-label text-muted uppercase items-center">
+              <div>Creator</div>
+              <div class="text-right">Followers</div>
+              <div class="text-right">Posts</div>
+              <div class="text-right">Amount</div>
+              <div>Risk</div>
+              <div class="flex items-center justify-between gap-sm">
+                <span class="whitespace-nowrap">View range</span>
+                <span class="tabular-nums whitespace-nowrap">0 – 5.5L</span>
+              </div>
+            </div>
+            <div id="creator-rows" class="divide-y divide-divider">
+              <!-- Rows injected by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Below the plan: Expandable rows for rejected creators & agent disagreements -->
+        <section aria-label="Rejected creators and plan disagreements" class="pt-md flex flex-col gap-md">
+          <h2 class="font-headline text-headline-md text-on-surface">Below the plan</h2>
+
+          <div class="border-t border-b border-divider divide-y divide-divider">
+            <details class="group">
+              <summary class="flex items-center justify-between py-md cursor-pointer list-none hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">
+                <div class="flex items-center gap-sm">
+                  <span class="material-symbols-outlined text-title-md text-muted group-open:rotate-90 transition-transform duration-state-change" aria-hidden="true">chevron_right</span>
+                  <span class="font-body text-title-md text-on-surface">Rejected creators (3)</span>
+                </div>
+                <span class="font-body text-body-sm text-muted">Excluded for health claims, audience mismatch, or fee</span>
+              </summary>
+              <div class="pl-lg py-sm border-t border-divider divide-y divide-divider">
+                <div class="py-sm flex items-center justify-between gap-md">
+                  <div>
+                    <span class="font-body text-body-md text-on-surface font-semibold">Dr. Kavya Performance</span>
+                    <p class="font-body text-body-sm text-muted">Recent sponsored videos make unverified performance claims that conflict with your evidence-first rule.</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-muted tabular-nums shrink-0">Asked ₹4,50,000</span>
+                </div>
+                <div class="py-sm flex items-center justify-between gap-md">
+                  <div>
+                    <span class="font-body text-body-md text-on-surface font-semibold">Urban Gym Lab</span>
+                    <p class="font-body text-body-sm text-muted">84% male gym-focused audience; lower fit for beginner hostel and campus fitness gear.</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-muted tabular-nums shrink-0">Asked ₹1,80,000</span>
+                </div>
+                <div class="py-sm flex items-center justify-between gap-md">
+                  <div>
+                    <span class="font-body text-body-md text-on-surface font-semibold">Priya Glam Shorts</span>
+                    <p class="font-body text-body-sm text-muted">Comment audit flagged repetitive engagement pods on last 6 sponsored uploads.</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-muted tabular-nums shrink-0">Asked ₹2,10,000</span>
+                </div>
+              </div>
+            </details>
+
+            <details class="group">
+              <summary class="flex items-center justify-between py-md cursor-pointer list-none hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">
+                <div class="flex items-center gap-sm">
+                  <span class="material-symbols-outlined text-title-md text-muted group-open:rotate-90 transition-transform duration-state-change" aria-hidden="true">chevron_right</span>
+                  <span class="font-body text-title-md text-on-surface">Where the checks disagreed (2)</span>
+                </div>
+                <span class="font-body text-body-sm text-muted">Trade-offs resolved in favour of your brief</span>
+              </summary>
+              <div class="pl-lg py-sm border-t border-divider divide-y divide-divider">
+                <div class="py-sm flex flex-col gap-xs">
+                  <span class="font-body text-body-md text-on-surface font-semibold">Outdoor Iron — high upside vs. erratic view floor</span>
+                  <p class="font-body text-body-sm text-muted">Reach check favoured the 2.6L upside on outdoor fitness vlogs; risk check flagged the 60K floor. Kept in Balanced plan as a single ₹1,20,000 bet, removed first in Cautious.</p>
+                </div>
+                <div class="py-sm flex flex-col gap-xs">
+                  <span class="font-body text-body-md text-on-surface font-semibold">Neha Strength Lab — 1 post vs. 2 smaller creators</span>
+                  <p class="font-body text-body-sm text-muted">Fee check noted ₹3,00,000 is 30% of budget for one video; brief-fit check prioritised her unmatched beginner pull-up authority.</p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- Small Footer -->
+        <footer class="pt-md border-t border-divider flex flex-wrap items-center justify-between gap-md text-body-sm text-muted">
+          <span>Plan prepared in 4.2s · AI cost ₹1.80</span>
+          <a href="states.html" class="text-muted hover:text-on-surface underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-clay">View loading, error, and no-fit states</a>
+        </footer>
+      </main>
+
+      <!-- Right Drawer for Selected Creator -->
+      <aside id="creator-drawer" aria-label="Selected creator details" class="w-full lg:w-[400px] shrink-0 bg-surface border-t lg:border-t-0 lg:border-l border-divider p-lg flex flex-col gap-lg">
+        <header class="flex items-start justify-between gap-md pb-md border-b border-divider">
+          <div class="flex flex-col gap-xs">
+            <h2 id="drawer-name" class="font-headline text-headline-md text-on-surface">Neha Strength Lab</h2>
+            <p id="drawer-meta" class="font-mono text-mono-sm text-muted tabular-nums">14,00,000 followers · 1 post · ₹3,00,000</p>
+            <div id="drawer-risk-badge" class="mt-xs"></div>
+          </div>
+          <button type="button" id="close-drawer-btn" aria-label="Close creator details" class="inline-flex items-center justify-center w-xl h-xl rounded-full border border-divider text-muted hover:border-clay hover:text-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <div id="drawer-body" class="flex flex-col gap-lg">
+          <section class="flex flex-col gap-sm">
+            <h3 class="font-mono text-mono-sm text-muted uppercase tracking-wider">Three reasons</h3>
+            <ol id="drawer-reasons" class="list-decimal list-inside flex flex-col gap-xs font-body text-body-sm text-on-surface"></ol>
+          </section>
+
+          <section class="pt-md border-t border-divider flex flex-col gap-xs">
+            <h3 class="font-mono text-mono-sm text-muted uppercase tracking-wider">Evidence</h3>
+            <p id="drawer-evidence" class="font-body text-body-sm text-on-surface"></p>
+          </section>
+
+          <section class="pt-md border-t border-divider grid grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <h3 class="font-mono text-mono-sm text-muted uppercase tracking-wider">Trust check</h3>
+              <p id="drawer-trust" class="font-body text-body-sm text-on-surface"></p>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <h3 class="font-mono text-mono-sm text-muted uppercase tracking-wider">Brief fit</h3>
+              <p id="drawer-fit" class="font-body text-body-sm text-on-surface"></p>
+            </div>
+          </section>
+
+          <section class="pt-md border-t border-divider flex flex-col gap-xs">
+            <h3 class="font-mono text-mono-sm text-muted uppercase tracking-wider">Rising topics</h3>
+            <div id="drawer-topics" class="flex flex-wrap items-center gap-x-sm gap-y-xs"></div>
+          </section>
+
+          <section class="pt-md border-t border-divider flex flex-col gap-xs">
+            <h3 class="font-mono text-mono-sm text-muted uppercase tracking-wider">What would change this</h3>
+            <p id="drawer-change" class="font-body text-body-sm text-muted"></p>
+          </section>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Bottom Command Bar -->
+    <div class="sticky bottom-0 z-20 bg-surface border-t border-divider px-xl py-sm">
+      <form id="command-form" class="max-w-[1360px] flex flex-wrap items-center gap-md">
+        <label for="command-input" class="sr-only">Ask why, or change the budget</label>
+        <div class="flex-1 min-w-[260px] flex items-center px-lg py-sm rounded-full bg-panel border border-divider focus-within:border-clay transition-colors duration-state-change">
+          <input id="command-input" type="text" placeholder="Ask why, or change the budget" class="w-full bg-transparent border-0 p-0 text-on-surface font-body text-body-md placeholder:text-muted focus:ring-0 focus:outline-none">
+        </div>
+        <button type="button" id="preset-cut-btn" class="px-lg py-sm rounded-full bg-secondary text-on-secondary font-mono text-mono-sm hover:opacity-90 transition-opacity duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">
+          Try: &quot;Cut the budget to ₹6,00,000&quot;
+        </button>
+        <button type="submit" class="px-lg py-sm rounded-full bg-clay text-on-clay font-label text-label-md hover:opacity-90 transition-opacity duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">
+          Apply
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/state.js"></script>
+  <script src="../js/router.js"></script>
+
+  <!-- Screen Controller -->
+  <script src="../js/screens/plan.js"></script>
+
+  <!-- Entry Point -->
+  <script src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+/* =========================================================
+   Snowman.ai — Design Tokens & Theme Palettes
+   Warm editorial palette: paper, peacock, saffron, and coral.
+   ========================================================= */
+
+:root,
+[data-theme="light"] {
+  --c-surface: 249 245 236;      /* #F9F5EC — warm paper */
+  --c-on-surface: 30 42 39;      /* #1E2A27 — deep pine ink */
+  --c-panel: 239 231 215;        /* #EFE7D7 — oat */
+  --c-on-panel: 30 42 39;        /* #1E2A27 */
+  --c-raised: 225 216 195;       /* #E1D8C3 — sand */
+  --c-on-raised: 30 42 39;        /* #1E2A27 */
+  --c-divider: 203 194 174;      /* #CBC2AE */
+  --c-muted: 91 91 82;           /* #5B5B52 */
+  --c-clay: 28 87 79;            /* #1C574F — peacock teal */
+  --c-on-clay: 250 247 240;      /* #FAF7F0 */
+  --c-secondary: 211 222 151;    /* #D3DE97 — citrus */
+  --c-on-secondary: 30 42 39;    /* #1E2A27 */
+  --c-highlight: 240 180 77;     /* #F0B44D — saffron */
+  --c-on-highlight: 30 42 39;    /* #1E2A27 */
+  --c-salvia: 37 99 81;          /* #256351 */
+  --c-on-salvia: 250 247 240;    /* #FAF7F0 */
+  --c-sage: 37 99 81;            /* #256351 */
+  --c-on-sage: 250 247 240;     /* #FAF7F0 */
+  --c-ochre: 150 82 27;          /* #96521B */
+  --c-on-ochre: 250 247 240;     /* #FAF7F0 */
+  --c-brick: 173 67 62;          /* #AD433E — coral red */
+  --c-on-brick: 250 247 240;     /* #FAF7F0 */
+
+  /* Timing tokens (calm editorial fades) */
+  --dur-state: 180ms;
+  --dur-enter: 380ms;
+  --dur-exit: 200ms;
+  --dur-theme: 320ms;
+  --ease-state: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-enter: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="dark"] {
+  --c-surface: 22 22 21;         /* #161615 */
+  --c-on-surface: 243 239 230;   /* #F3EFE6 */
+  --c-panel: 32 31 29;           /* #201F1D */
+  --c-on-panel: 243 239 230;     /* #F3EFE6 */
+  --c-raised: 43 42 39;          /* #2B2A27 */
+  --c-on-raised: 243 239 230;    /* #F3EFE6 */
+  --c-divider: 56 53 48;         /* #383530 */
+  --c-muted: 168 161 150;        /* #A8A196 */
+  --c-clay: 242 168 75;          /* #F2A84B */
+  --c-on-clay: 22 22 21;         /* #161615 */
+  --c-secondary: 30 107 158;     /* #1E6B9E */
+  --c-on-secondary: 243 239 230; /* #F3EFE6 */
+  --c-highlight: 242 168 75;     /* #F2A84B */
+  --c-on-highlight: 22 22 21;    /* #161615 */
+  --c-salvia: 162 178 205;       /* #A2B2CD */
+  --c-on-salvia: 22 22 21;       /* #161615 */
+  --c-sage: 162 178 205;         /* #A2B2CD */
+  --c-on-sage: 22 22 21;         /* #161615 */
+  --c-ochre: 242 168 75;         /* #F2A84B */
+  --c-on-ochre: 22 22 21;        /* #161615 */
+  --c-brick: 217 139 158;        /* #D98B9E */
+  --c-on-brick: 22 22 21;        /* #161615 */
+}
+
+body[data-palette="warm-gray"] {
+  --c-surface: 90 85 78;         /* #5A554E — 40% charcoal, 40% brown, 20% cream */
+  --c-on-surface: 243 239 230;   /* #F3EFE6 */
+  --c-panel: 105 99 91;          /* #69635B */
+  --c-on-panel: 243 239 230;     /* #F3EFE6 */
+  --c-raised: 119 113 101;       /* #777165 */
+  --c-on-raised: 243 239 230;    /* #F3EFE6 */
+  --c-divider: 137 130 118;      /* #898276 */
+  --c-muted: 214 204 186;        /* #D6CCBA */
+  --c-clay: 242 168 75;          /* #F2A84B */
+  --c-on-clay: 22 22 21;         /* #161615 */
+  --c-secondary: 133 143 96;     /* #858F60 */
+  --c-on-secondary: 22 22 21;    /* #161615 */
+  --c-highlight: 242 168 75;     /* #F2A84B */
+  --c-on-highlight: 22 22 21;    /* #161615 */
+  --c-salvia: 205 198 160;       /* #CDC6A0 */
+  --c-on-salvia: 22 22 21;       /* #161615 */
+  --c-sage: 205 198 160;         /* #CDC6A0 */
+  --c-on-sage: 22 22 21;         /* #161615 */
+  --c-ochre: 242 168 75;         /* #F2A84B */
+  --c-on-ochre: 22 22 21;        /* #161615 */
+  --c-brick: 224 152 125;        /* #E0987D */
+  --c-on-brick: 22 22 21;        /* #161615 */
+}
+
+body[data-palette="sand"] {
+  --c-surface: 187 180 168;      /* #BBB4A8 — 35% brown, 65% cream */
+  --c-on-surface: 32 30 26;      /* #201E1A */
+  --c-panel: 208 201 187;        /* #D0C9BB */
+  --c-on-panel: 32 30 26;        /* #201E1A */
+  --c-raised: 224 218 205;       /* #E0DACD */
+  --c-on-raised: 32 30 26;       /* #201E1A */
+  --c-divider: 151 142 128;      /* #978E80 */
+  --c-muted: 82 76 66;           /* #524C42 */
+  --c-clay: 31 78 120;           /* #1F4E78 */
+  --c-on-clay: 253 253 251;      /* #FDFDFB */
+  --c-secondary: 130 148 75;     /* #82944B */
+  --c-on-secondary: 15 15 14;    /* #0F0F0E */
+  --c-highlight: 242 168 75;     /* #F2A84B */
+  --c-on-highlight: 22 22 21;    /* #161615 */
+  --c-salvia: 49 89 64;          /* #315940 */
+  --c-on-salvia: 250 247 242;    /* #FAF7F2 */
+  --c-sage: 49 89 64;            /* #315940 */
+  --c-on-sage: 250 247 242;      /* #FAF7F2 */
+  --c-ochre: 110 76 18;          /* #6E4C12 */
+  --c-on-ochre: 250 247 242;     /* #FAF7F2 */
+  --c-brick: 160 72 56;          /* #A04838 */
+  --c-on-brick: 250 247 242;     /* #FAF7F2 */
+}
+
+body[data-palette="cream"] {
+  --c-surface: 244 239 226;      /* #F4EFE2 */
+  --c-on-surface: 24 23 21;      /* #181715 */
+  --c-panel: 236 229 213;        /* #ECE5D5 */
+  --c-on-panel: 24 23 21;        /* #181715 */
+  --c-raised: 226 218 199;       /* #E2DAC7 */
+  --c-on-raised: 24 23 21;       /* #181715 */
+  --c-divider: 206 197 176;      /* #CEC5B0 */
+  --c-muted: 82 76 66;           /* #524C42 */
+  --c-clay: 31 78 120;           /* #1F4E78 */
+  --c-on-clay: 253 253 251;      /* #FDFDFB */
+  --c-secondary: 130 148 75;     /* #82944B */
+  --c-on-secondary: 15 15 14;    /* #0F0F0E */
+  --c-highlight: 242 168 75;     /* #F2A84B */
+  --c-on-highlight: 22 22 21;    /* #161615 */
+  --c-salvia: 49 89 64;          /* #315940 */
+  --c-on-salvia: 250 247 242;    /* #FAF7F2 */
+  --c-sage: 49 89 64;            /* #315940 */
+  --c-on-sage: 250 247 242;      /* #FAF7F2 */
+  --c-ochre: 110 76 18;          /* #6E4C12 */
+  --c-on-ochre: 250 247 242;     /* #FAF7F2 */
+  --c-brick: 148 43 91;          /* #942B5B */
+  --c-on-brick: 250 247 242;     /* #FAF7F2 */
+}

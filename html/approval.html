@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Approval — Snowman.ai</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+  <!-- Tailwind & Theme Config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../js/tailwind-config.js"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/transitions.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body data-theme="dark" data-palette="cream" class="bg-surface text-on-surface font-body antialiased selection:bg-clay selection:text-on-clay">
+  <div id="screen-approval" data-screen="approval" class="screen-view min-h-screen flex flex-col">
+
+    <!-- Slim Top Bar -->
+    <header class="border-b border-divider px-xl py-sm">
+      <div class="w-full flex flex-wrap items-center justify-between gap-sm md:gap-lg">
+        <div class="flex items-center gap-md">
+          <a href="brief.html" class="font-headline text-title-md text-on-surface tracking-tight hover:opacity-80">Snowman.ai</a>
+          <span class="text-divider" aria-hidden="true">/</span>
+          <span class="font-accent text-accent-md text-ochre">Hostel Fitness Starter Kit</span>
+        </div>
+
+        <nav aria-label="Campaign steps" class="flex items-center gap-xs">
+          <a href="brief.html" class="px-md py-xs text-label-md font-label text-muted hover:text-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Brief</a>
+          <span class="text-divider" aria-hidden="true">/</span>
+          <a href="plan.html" class="px-md py-xs text-label-md font-label text-muted hover:text-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Plan</a>
+          <span class="text-divider" aria-hidden="true">/</span>
+          <a href="approval.html" aria-current="page" class="px-md py-xs border-b-2 border-clay text-label-md font-label text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Approval</a>
+        </nav>
+
+        <div class="flex items-center gap-md">
+          <span role="status" class="font-mono text-mono-sm text-muted whitespace-nowrap">Sample data</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-[1320px] px-xl py-xl flex flex-col gap-2xl">
+      <!-- Top Staggered Band: Hero Block (Left) + Tilted Editorial Slip (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(340px,0.9fr)] gap-2xl items-start">
+        <div class="relative bg-panel border border-divider rounded-2xl px-xl py-lg">
+          <h1 class="font-display text-display-lg text-on-surface leading-tight">Final plan<br>approval</h1>
+          <p class="font-body text-body-md text-muted mt-sm">Review the commitment summary below before locking the creator shortlist.</p>
+          <span class="hidden sm:inline-block absolute -bottom-3 -right-3 bg-secondary text-on-secondary font-mono text-mono-sm px-md py-xs rounded-full">READY TO LOCK</span>
+        </div>
+
+        <div class="bg-panel border border-divider rounded-2xl p-lg lg:mt-sm lg:rotate-[1deg] flex flex-col gap-xs">
+          <div class="flex items-baseline justify-between gap-md">
+            <span class="font-mono text-mono-sm text-muted uppercase">Campaign</span>
+            <span class="font-accent text-accent-md text-ochre">Hostel Fitness Starter Kit</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-md pt-xs border-t border-divider">
+            <span class="font-mono text-mono-sm text-muted uppercase">Guardrails</span>
+            <span class="font-body text-body-sm text-brick">No unsafe or health claims</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-md pt-xs border-t border-divider">
+            <span class="font-mono text-mono-sm text-muted uppercase">Reserve</span>
+            <span class="font-mono text-mono-sm text-on-surface tabular-nums">₹28,000 unspent</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lower Distributed Body -->
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(340px,0.9fr)] gap-2xl items-start">
+        <!-- Left: Oversized Figures & Hold Control -->
+        <div class="flex flex-col gap-xl">
+          <section aria-label="Plan summary" class="flex flex-col gap-lg">
+            <div class="pb-md border-b border-divider">
+              <div class="font-headline text-[44px] leading-none text-on-surface tabular-nums">₹9,72,000</div>
+              <div class="font-body text-body-md text-muted mt-xs tabular-nums">of ₹10,00,000 planned · ₹28,000 left unspent</div>
+            </div>
+
+            <div class="flex flex-wrap items-baseline gap-2xl pb-md border-b border-divider">
+              <div>
+                <div class="font-headline text-[42px] leading-none text-on-surface tabular-nums">7</div>
+                <div class="font-body text-body-sm text-muted mt-xs">creators</div>
+              </div>
+              <div>
+                <div class="font-headline text-[42px] leading-none text-on-surface tabular-nums">16</div>
+                <div class="font-body text-body-sm text-muted mt-xs">YouTube posts</div>
+              </div>
+              <div class="flex-1 min-w-[220px]">
+                <div class="flex items-baseline justify-between gap-md">
+                  <span class="font-headline text-[32px] leading-none text-sage tabular-nums">11.0L</span>
+                  <span class="font-mono text-mono-sm text-muted tabular-nums">6.9L – 16.9L range</span>
+                </div>
+                <div class="relative w-full h-sm flex items-center mt-sm">
+                  <div class="w-full h-px bg-divider"></div>
+                  <div class="absolute left-[25%] w-[55%] h-xs bg-sage rounded-full"></div>
+                  <div class="absolute left-[50%] w-sm h-sm -ml-xs rounded-full bg-on-surface border border-surface"></div>
+                </div>
+                <div class="font-body text-body-sm text-muted mt-xs">expected total views</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Explicit No-Spend Note -->
+          <div class="border-l-2 border-ochre pl-md py-xs">
+            <p class="font-body text-body-sm text-muted">
+              <strong class="text-on-surface font-semibold">No money is spent without approval.</strong> Holding to approve locks this shortlist for outreach and contract review. No creator is paid or contacted automatically.
+            </p>
+          </div>
+
+          <!-- Press-and-Hold Approval Control -->
+          <section id="hold-section" class="flex flex-col gap-sm">
+            <div class="flex flex-wrap items-center justify-between gap-md">
+              <a href="plan.html" class="px-lg py-sm rounded-full border border-divider text-on-surface font-label text-label-md hover:border-clay transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">
+                Back to plan
+              </a>
+
+              <button id="approve-hold-btn" type="button" role="button" aria-describedby="hold-instructions" class="relative overflow-hidden px-xl py-md rounded-full bg-clay text-on-clay font-label text-label-md select-none cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">
+                <span id="hold-progress-fill" class="absolute inset-y-0 left-0 bg-on-clay opacity-20 pointer-events-none" style="width: 0%"></span>
+                <span id="approve-btn-label" class="relative z-10">Hold to approve</span>
+              </button>
+            </div>
+            <p id="hold-instructions" class="font-body text-body-sm text-muted text-right">
+              Press and hold for 1.5 seconds (or hold Space / Enter with keyboard focus).
+            </p>
+          </section>
+
+          <!-- Approved State -->
+          <section id="approved-state" hidden aria-live="polite" class="panel-animate border-l-2 border-sage pl-lg py-sm flex flex-col gap-md">
+            <h2 class="font-headline text-headline-md text-sage">Plan approved</h2>
+            <p class="font-body text-body-md text-muted">
+              The ₹9,72,000 creator plan for Hostel Fitness Starter Kit is locked. Outreach briefs are ready for your team to send; no funds have been disbursed.
+            </p>
+            <div class="flex items-center gap-md pt-xs">
+              <a href="plan.html" class="px-lg py-sm rounded-full border border-divider text-on-surface font-label text-label-md hover:border-clay transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-clay">
+                Return to plan
+              </a>
+              <button type="button" id="reset-approval-btn" class="px-md py-sm rounded-full text-label-md font-label text-muted hover:text-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-clay">
+                Reset demo state
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Locked Creator Breakdown & Next Steps (staggered lower) -->
+        <aside aria-label="Locked creator shortlist" class="lg:mt-md lg:border-l lg:border-divider lg:pl-xl flex flex-col gap-lg">
+          <section class="flex flex-col gap-sm">
+            <div class="flex items-baseline justify-between gap-sm">
+              <h2 class="font-headline text-headline-md text-on-surface">Shortlist breakdown</h2>
+              <span class="font-mono text-mono-sm text-muted">7 creators</span>
+            </div>
+            <div class="w-full h-sm border border-divider rounded-full overflow-hidden flex gap-px p-px" aria-hidden="true">
+              <div class="h-full bg-ochre" style="width: 30%"></div>
+              <div class="h-full bg-sage" style="width: 24%"></div>
+              <div class="h-full bg-sage" style="width: 12%"></div>
+              <div class="h-full bg-brick" style="width: 12%"></div>
+              <div class="h-full bg-sage" style="width: 12%"></div>
+              <div class="h-full bg-ochre" style="width: 3.6%"></div>
+              <div class="h-full bg-ochre" style="width: 3.6%"></div>
+              <div class="h-full bg-raised" style="width: 2.8%"></div>
+            </div>
+            <ul class="border-t border-b border-divider divide-y divide-divider">
+              <li class="py-sm flex items-center justify-between gap-md">
+                <div class="flex items-center gap-sm">
+                  <span class="w-1 h-4 bg-ochre shrink-0" aria-hidden="true"></span>
+                  <span class="font-body text-body-sm text-on-surface font-semibold">Neha Strength Lab</span>
+                  <span class="font-mono text-mono-sm text-muted">1 post</span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums">₹3,00,000</span>
+              </li>
+              <li class="py-sm flex items-center justify-between gap-md">
+                <div class="flex items-center gap-sm">
+                  <span class="w-1 h-4 bg-sage shrink-0" aria-hidden="true"></span>
+                  <span class="font-body text-body-sm text-on-surface font-semibold">Hostel Hustle</span>
+                  <span class="font-mono text-mono-sm text-muted">2 posts</span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums">₹2,40,000</span>
+              </li>
+              <li class="py-sm flex items-center justify-between gap-md">
+                <div class="flex items-center gap-sm">
+                  <span class="w-1 h-4 bg-sage shrink-0" aria-hidden="true"></span>
+                  <span class="font-body text-body-sm text-on-surface font-semibold">The Strength Shelf</span>
+                  <span class="font-mono text-mono-sm text-muted">3 posts</span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums">₹1,20,000</span>
+              </li>
+              <li class="py-sm flex items-center justify-between gap-md">
+                <div class="flex items-center gap-sm">
+                  <span class="w-1 h-4 bg-brick shrink-0" aria-hidden="true"></span>
+                  <span class="font-body text-body-sm text-on-surface font-semibold">Outdoor Iron</span>
+                  <span class="font-mono text-mono-sm text-muted">3 posts</span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums">₹1,20,000</span>
+              </li>
+              <li class="py-sm flex items-center justify-between gap-md">
+                <div class="flex items-center gap-sm">
+                  <span class="w-1 h-4 bg-sage shrink-0" aria-hidden="true"></span>
+                  <span class="font-body text-body-sm text-on-surface font-semibold">Campus Everyday</span>
+                  <span class="font-mono text-mono-sm text-muted">1 post</span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums">₹1,20,000</span>
+              </li>
+              <li class="py-sm flex items-center justify-between gap-md">
+                <div class="flex items-center gap-sm">
+                  <span class="w-1 h-4 bg-ochre shrink-0" aria-hidden="true"></span>
+                  <span class="font-body text-body-sm text-on-surface font-semibold">Campus Kit</span>
+                  <span class="font-mono text-mono-sm text-muted">3 posts</span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums">₹36,000</span>
+              </li>
+              <li class="py-sm flex items-center justify-between gap-md">
+                <div class="flex items-center gap-sm">
+                  <span class="w-1 h-4 bg-ochre shrink-0" aria-hidden="true"></span>
+                  <span class="font-body text-body-sm text-on-surface font-semibold">Protein Peers</span>
+                  <span class="font-mono text-mono-sm text-muted">3 posts</span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums">₹36,000</span>
+              </li>
+            </ul>
+          </section>
+
+          <section class="flex flex-col gap-sm">
+            <h2 class="font-mono text-mono-sm text-muted uppercase tracking-wider">What happens after you approve</h2>
+            <ol class="border-t border-b border-divider divide-y divide-divider font-body text-body-sm text-muted">
+              <li class="py-sm flex items-baseline gap-sm">
+                <span class="font-mono text-mono-sm text-clay">01</span>
+                <span>Outreach briefs and deliverable checklists are prepared for all 7 creators.</span>
+              </li>
+              <li class="py-sm flex items-baseline gap-sm">
+                <span class="font-mono text-mono-sm text-clay">02</span>
+                <span>Your team reviews and sends contracts manually — nothing goes out automatically.</span>
+              </li>
+              <li class="py-sm flex items-baseline gap-sm">
+                <span class="font-mono text-mono-sm text-clay">03</span>
+                <span>₹28,000 stays in reserve for mid-campaign boosts or backup creators.</span>
+              </li>
+            </ol>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Small Footer -->
+    <footer class="border-t border-divider px-xl py-sm flex items-center justify-between text-body-sm text-muted">
+      <span>Plan prepared in 4.2s · AI cost ₹1.80</span>
+      <span>Snowman.ai</span>
+    </footer>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/state.js"></script>
+  <script src="../js/router.js"></script>
+
+  <!-- Screen Controller -->
+  <script src="../js/screens/approval.js"></script>
+
+  <!-- Entry Point -->
+  <script src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+/* =========================================================
+   Snowman.ai — Base Styles & Accessibility
+   ========================================================= */
+
+body {
+  transition:
+    background-color var(--dur-theme) var(--ease-enter),
+    color var(--dur-theme) var(--ease-enter);
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .screen-view {
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .trend-line.is-waiting {
+    stroke-dashoffset: 0;
+  }
+
+  .range-fill.is-waiting,
+  .budget-seg.is-waiting {
+    transform: scaleX(1);
+  }
+
+  .lane-row.is-waiting {
+    transform: none;
+  }
+}

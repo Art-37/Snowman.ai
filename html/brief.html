@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brief — Snowman.ai</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+  <!-- Tailwind & Theme Config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../js/tailwind-config.js"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/transitions.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body data-theme="dark" class="bg-surface text-on-surface font-body antialiased selection:bg-clay selection:text-on-clay">
+  <div id="screen-brief" data-screen="brief" class="screen-view min-h-screen flex flex-col">
+
+    <!-- Slim Top Bar -->
+    <header class="border-b border-divider px-xl py-sm">
+      <div class="w-full flex flex-wrap items-center justify-between gap-sm md:gap-lg">
+        <div class="flex items-center gap-md">
+          <a href="brief.html" class="font-headline text-title-md text-on-surface tracking-tight hover:opacity-80">Snowman.ai</a>
+          <span class="text-divider" aria-hidden="true">/</span>
+          <span class="font-accent text-accent-md text-ochre">Hostel Fitness Starter Kit</span>
+        </div>
+
+        <nav aria-label="Campaign steps" class="flex items-center gap-xs">
+          <a href="brief.html" aria-current="page" class="px-md py-xs border-b-2 border-clay text-label-md font-label text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Brief</a>
+          <span class="text-divider" aria-hidden="true">/</span>
+          <a href="plan.html" class="px-md py-xs text-label-md font-label text-muted hover:text-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Plan</a>
+          <span class="text-divider" aria-hidden="true">/</span>
+          <a href="approval.html" class="px-md py-xs text-label-md font-label text-muted hover:text-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Approval</a>
+        </nav>
+
+        <div class="flex items-center gap-md">
+          <span role="status" class="font-mono text-mono-sm text-muted whitespace-nowrap">Sample data</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-[1320px] px-xl py-xl flex flex-col gap-2xl">
+      <!-- Top Staggered Band: Hero Block (Left) + Oversized Budget (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_minmax(340px,0.9fr)] gap-2xl items-start">
+        <div class="relative bg-panel border border-divider rounded-2xl px-xl py-lg">
+          <h1 class="font-display text-display-lg text-on-surface leading-tight">Describe the<br>campaign</h1>
+          <p class="font-body text-body-md text-muted mt-sm max-w-md">Write in plain language. We extract your goal, audience, topics, and guardrails before picking creators.</p>
+          <span class="hidden sm:inline-block absolute -bottom-3 -right-3 bg-highlight text-on-highlight font-mono text-mono-sm px-md py-xs rounded-full">STEP 01 · BRIEF</span>
+        </div>
+
+        <section class="lg:mt-md flex flex-col gap-sm">
+          <label for="budget-input" class="font-mono text-mono-sm text-muted uppercase tracking-wider">Total budget · INR</label>
+          <div class="flex items-baseline gap-xs pb-sm border-b border-divider focus-within:border-clay transition-colors duration-state-change">
+            <span class="font-body text-[36px] leading-none text-muted select-none" aria-hidden="true">₹</span>
+            <input id="budget-input" type="text" inputmode="numeric" value="10,00,000" aria-describedby="budget-hint" class="w-full bg-transparent border-0 p-0 text-on-surface font-headline text-[42px] leading-none tabular-nums placeholder:text-muted focus:outline-none focus:ring-0">
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-sm pt-xs">
+            <div class="flex items-center gap-xs" aria-label="Quick budget presets">
+              <button type="button" data-preset="3,00,000" class="preset-btn px-md py-xs rounded-full border border-divider font-mono text-mono-sm text-sage hover:border-sage transition-colors duration-state-change">₹3L</button>
+              <button type="button" data-preset="10,00,000" class="preset-btn px-md py-xs rounded-full border border-secondary bg-secondary text-on-secondary font-mono text-mono-sm transition-colors duration-state-change">₹10L</button>
+              <button type="button" data-preset="25,00,000" class="preset-btn px-md py-xs rounded-full border border-divider font-mono text-mono-sm text-sage hover:border-sage transition-colors duration-state-change">₹25L</button>
+            </div>
+            <p id="budget-hint" class="font-body text-body-sm text-muted">Any amount — e.g. ₹50,000 or ₹40,00,000</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Lower Distributed Band: Brief Input (Left, staggered) + Extracted Signals & CTA (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_minmax(340px,0.9fr)] gap-2xl items-start">
+        <div class="flex flex-col gap-lg">
+          <section class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-md">
+              <label for="brief-textarea" class="font-mono text-mono-sm text-muted uppercase tracking-wider">Campaign brief</label>
+              <button type="button" id="load-example-btn" class="font-label text-label-sm text-clay hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">
+                Use example brief
+              </button>
+            </div>
+            <textarea id="brief-textarea" rows="7" class="w-full p-lg rounded-xl bg-panel text-on-panel border border-divider font-body text-body-md leading-relaxed placeholder:text-muted focus:border-clay focus:outline-none focus-visible:ring-1 focus-visible:ring-clay transition-colors duration-state-change" placeholder="What are you launching, who should see it, and what should creators avoid saying?">We are launching affordable gym gear for hostel students: a door-frame pull-up bar, resistance bands, and protein bars. We want fitness creators who show honest setups, beginner workouts, and real hostel constraints. Avoid unsafe exercise advice or unverified health and nutrition claims.</textarea>
+          </section>
+
+          <div class="flex flex-wrap items-center justify-between gap-md pt-xs">
+            <div class="border-l-2 border-sage pl-md py-xs max-w-md">
+              <p class="font-body text-body-sm text-muted">
+                <strong class="text-on-surface font-semibold">Planning desk only.</strong> Building a plan never contacts creators or commits funds.
+              </p>
+            </div>
+            <span class="font-mono text-mono-sm text-muted">Next: live creator shortlisting</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Editorial Context & CTA -->
+        <aside aria-label="Planning desk context" class="lg:-mt-sm flex flex-col gap-lg">
+          <section class="flex flex-col gap-sm">
+            <div class="flex items-baseline justify-between gap-sm">
+              <h2 class="font-headline text-headline-md text-on-surface">What we look for</h2>
+              <span class="font-accent text-accent-md text-sage -rotate-2 inline-block">Live preview</span>
+            </div>
+            <dl class="border-t border-b border-divider divide-y divide-divider">
+              <div class="py-sm flex items-baseline justify-between gap-md">
+                <dt class="font-mono text-mono-sm text-muted uppercase">Goal</dt>
+                <dd class="font-body text-body-sm text-on-surface text-right">Beginner fitness adoption</dd>
+              </div>
+              <div class="py-sm flex items-baseline justify-between gap-md">
+                <dt class="font-mono text-mono-sm text-muted uppercase">Audience</dt>
+                <dd class="font-body text-body-sm text-on-surface text-right">Hostel students &amp; gym beginners</dd>
+              </div>
+              <div class="py-sm flex items-baseline justify-between gap-md">
+                <dt class="font-mono text-mono-sm text-muted uppercase">Topics</dt>
+                <dd class="font-body text-body-sm text-sage text-right">Pull-up setup, bands, hostel workouts</dd>
+              </div>
+              <div class="py-sm flex items-baseline justify-between gap-md">
+                <dt class="font-mono text-mono-sm text-muted uppercase">Avoid</dt>
+                <dd class="font-body text-body-sm text-brick text-right">Unsafe or health claims</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="flex flex-col gap-xs">
+            <h2 class="font-mono text-mono-sm text-muted uppercase tracking-wider">How budget shapes the shortlist</h2>
+            <div class="border-t border-b border-divider divide-y divide-divider">
+              <div class="py-xs flex items-baseline justify-between gap-md">
+                <span class="font-mono text-mono-sm text-muted">₹50K – ₹3L</span>
+                <span class="font-body text-body-sm text-on-surface text-right">2–3 niche creators, multi-post bundles</span>
+              </div>
+              <div class="py-xs flex items-baseline justify-between gap-md">
+                <span class="font-mono text-mono-sm text-highlight">₹5L – ₹12L</span>
+                <span class="font-body text-body-sm text-on-surface text-right">5–7 balanced creators (1 anchor + mid-tier)</span>
+              </div>
+              <div class="py-xs flex items-baseline justify-between gap-md">
+                <span class="font-mono text-mono-sm text-muted">₹15L+</span>
+                <span class="font-body text-body-sm text-on-surface text-right">2–3 anchor voices + broad testing</span>
+              </div>
+            </div>
+          </section>
+
+          <div class="pt-sm flex items-center justify-end">
+            <a href="building.html" id="build-plan-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 px-xl py-md rounded-full bg-clay text-on-clay font-label text-label-md hover:opacity-90 transition-opacity duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">
+              Build plan
+            </a>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Small Footer -->
+    <footer class="border-t border-divider px-xl py-sm flex items-center justify-between text-body-sm text-muted">
+      <span>Step 1 of 3 · No creators are contacted until you approve</span>
+      <span>Snowman.ai</span>
+    </footer>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/state.js"></script>
+  <script src="../js/router.js"></script>
+
+  <!-- Screen Controller -->
+  <script src="../js/screens/brief.js"></script>
+
+  <!-- Entry Point -->
+  <script src="../js/app.js"></script>
+</body>
+</html>
