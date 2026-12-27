@@ -47,9 +47,18 @@ header nav a:hover {
   transform: translateY(-1px);
 }
 
-/* Smooth progress fill inside Approval press-and-hold button */
-#hold-progress-fill {
-  transition: width 60ms linear;
+.sir-step-nav {
+  position: relative;
+}
+
+.sir-step-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: rgb(var(--c-clay));
+  pointer-events: none;
 }
 
 /* Smooth hover & selection feedback on creator rows and budget bar segments */
@@ -99,14 +108,6 @@ header nav a:hover {
   box-shadow: inset 3px 0 0 rgb(var(--c-clay));
 }
 
-#budget-bar > button,
-#budget-bar > div {
-  transition:
-    width 460ms var(--ease-spring),
-    opacity 220ms var(--ease-state),
-    transform 220ms var(--ease-spring);
-}
-
 /* Expandable accordion chevron rotation & content reveal */
 details > summary .material-symbols-outlined {
   transition: transform 260ms var(--ease-spring);
@@ -116,8 +117,56 @@ details[open] > summary .material-symbols-outlined {
   transform: rotate(90deg);
 }
 
-details[open] > div {
-  animation: panelEnter 300ms var(--ease-spring) both;
+.creator-cut-line {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.creator-cell-label {
+  display: none;
+}
+
+@media (min-width: 768px) and (max-width: 1439px) {
+  #screen-plan .creator-grid-header,
+  #screen-plan .creator-row {
+    grid-template-columns:
+      minmax(0, 2fr) minmax(0, 1.3fr) minmax(0, 0.7fr)
+      minmax(0, 1.3fr) minmax(0, 1.2fr) minmax(130px, 2fr);
+    column-gap: 8px;
+  }
+}
+
+@media (max-width: 767px) {
+  #screen-plan .creator-grid-header {
+    display: none;
+  }
+
+  #screen-plan .creator-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  #screen-plan .creator-row > [data-creator-cell="creator"],
+  #screen-plan .creator-row > [data-creator-cell="range"] {
+    grid-column: 1 / -1;
+  }
+
+  #screen-plan .creator-row > [data-creator-cell="followers"],
+  #screen-plan .creator-row > [data-creator-cell="posts"],
+  #screen-plan .creator-row > [data-creator-cell="amount"],
+  #screen-plan .creator-row > [data-creator-cell="risk"] {
+    min-width: 0;
+  }
+
+  .creator-cell-label {
+    display: block;
+    margin-bottom: 2px;
+    color: rgb(var(--c-muted));
+    font-family: "Spline Sans Mono", monospace;
+    font-size: 0.68rem;
+    line-height: 1rem;
+    text-transform: uppercase;
+  }
 }
 
 /* Subtle fluid settle on inputs and textarea */

@@ -15,6 +15,7 @@ window.SIR = window.SIR || {};
     approval: 'approval.html',
     states: 'states.html',
   };
+  const STEP_FLIP_KEY = 'sir:step-flip';
 
   let activeScreenEl = null;
   let navBarEl = null;
@@ -22,10 +23,7 @@ window.SIR = window.SIR || {};
   let navResetTimer = null;
 
   function prefersReducedMotion() {
-    return (
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    );
+    return !SIR.motion.enabled();
   }
 
   function supportsCrossDocVT() {
@@ -44,6 +42,66 @@ window.SIR = window.SIR || {};
       document.body.appendChild(navBarEl);
     }
     return navBarEl;
+  }
+
+  function initStepIndicator() {
+    const nav = document.querySelector('header nav[aria-label="Campaign steps"]');
+    if (!nav) return;
+    if (window.gsap && window.Flip) {
+      window.gsap.registerPlugin(window.Flip);
+    }
+
+    nav.classList.add('sir-step-nav');
+    const activeLink = nav.querySelector('a[aria-current="page"]');
+    if (!activeLink) return;
+    activeLink.classList.remove('border-b-2', 'border-clay');
+
+    let indicator = nav.querySelector('.sir-step-indicator');
+    if (!indicator) {
+      indicator = document.createElement('span');
+      indicator.className = 'sir-step-indicator';
+      indicator.setAttribute('aria-hidden', 'true');
+      nav.appendChild(indicator);
+    }
+
+    const navRect = nav.getBoundingClientRect();
+    const activeRect = activeLink.getBoundingClientRect();
+    const targetX = activeRect.left - navRect.left;
+    const targetWidth = activeRect.width;
+    const currentFile = window.location.pathname.split('/').pop() || 'brief.html';
+    const savedState = sessionStorage.getItem(STEP_FLIP_KEY);
+    sessionStorage.removeItem(STEP_FLIP_KEY);
+
+    if (savedState && window.gsap && window.Flip && !prefersReducedMotion()) {
+      const state = JSON.parse(savedState);
+      const sourceLink = Array.from(nav.querySelectorAll('a[href]')).find(
+        (link) => link.getAttribute('href').split('/').pop() === state.from
+      );
+      if (state.to === currentFile && sourceLink) {
+        const sourceRect = sourceLink.getBoundingClientRect();
+        window.gsap.set(indicator, {
+          x: sourceRect.left - navRect.left,
+          width: sourceRect.width,
+        });
+        const flipState = window.Flip.getState(indicator);
+        window.gsap.set(indicator, {
+          x: targetX,
+          width: targetWidth,
+        });
+        window.Flip.from(flipState, {
+          duration: 0.38,
+          ease: 'power2.out',
+        });
+        return;
+      }
+    }
+
+    if (window.gsap) {
+      window.gsap.set(indicator, { x: targetX, width: targetWidth });
+    } else {
+      indicator.style.left = `${targetX}px`;
+      indicator.style.width = `${targetWidth}px`;
+    }
   }
 
   function finishNavBar() {
@@ -85,6 +143,7 @@ window.SIR = window.SIR || {};
     init(screenEl) {
       activeScreenEl = screenEl;
       ensureNavBar();
+      initStepIndicator();
 
       let usedVT = false;
       window.addEventListener('pagereveal', (e) => {
@@ -131,6 +190,19 @@ window.SIR = window.SIR || {};
           SIR.screens.building.onEnter();
         }
         return;
+      }
+
+      const activeStepLink = document.querySelector(
+        'header nav[aria-label="Campaign steps"] a[aria-current="page"]'
+      );
+      if (activeStepLink && !prefersReducedMotion()) {
+        sessionStorage.setItem(
+          STEP_FLIP_KEY,
+          JSON.stringify({
+            from: activeStepLink.getAttribute('href').split('/').pop(),
+            to: targetUrl,
+          })
+        );
       }
 
       if (!activeScreenEl || prefersReducedMotion()) {

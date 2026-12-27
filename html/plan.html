@@ -16,6 +16,8 @@
   <!-- Tailwind & Theme Config -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="../js/tailwind-config.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Flip.min.js"></script>
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="../css/tokens.css">
@@ -83,10 +85,11 @@
               <button type="button" data-stance="balanced" aria-pressed="true" class="stance-btn px-md py-xs rounded-full bg-secondary text-on-secondary font-label text-label-md transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Balanced</button>
               <button type="button" data-stance="bold" class="stance-btn px-md py-xs rounded-full font-label text-label-md text-muted hover:text-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Bold</button>
             </div>
-            <div id="stance-preview-bar" hidden class="panel-animate flex items-center gap-sm text-body-sm text-on-surface border-l-2 border-ochre pl-md py-xs">
-              <span id="stance-preview-msg" class="text-muted">Previewing Cautious: replaces Outdoor Iron (High) with two low-risk fitness channels.</span>
-              <button type="button" id="apply-stance-btn" class="font-label text-label-sm text-clay hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-clay">Apply</button>
-              <button type="button" id="cancel-stance-btn" class="font-label text-label-sm text-muted hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-clay">Cancel</button>
+            <div id="stance-preview-bar" hidden class="flex flex-wrap items-center gap-sm text-body-sm text-on-surface border-l-2 border-ochre pl-md py-xs">
+              <span id="stance-preview-msg" class="text-muted">Cautious preview selected.</span>
+              <span class="text-muted">Illustrative motion only; creator amounts and view forecasts stay unchanged.</span>
+              <button type="button" id="apply-stance-btn" class="font-label text-label-sm text-clay hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-clay">Close preview</button>
+              <button type="button" id="cancel-stance-btn" class="font-label text-label-sm text-muted hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-clay">Reset to Balanced</button>
             </div>
           </div>
         </section>
@@ -120,9 +123,9 @@
         </section>
 
         <!-- Creator List Table (thin dividers instead of card boxes) -->
-        <section aria-label="Selected creators" class="border-t border-divider overflow-x-auto">
-          <div class="min-w-[820px]">
-            <div class="grid grid-cols-[minmax(160px,2fr)_100px_56px_100px_112px_minmax(190px,2.2fr)] gap-md px-md py-sm border-b border-divider text-label-sm font-label text-muted uppercase items-center">
+        <section aria-label="Selected creators" class="creator-list border-t border-divider">
+          <div>
+            <div class="creator-grid-header grid grid-cols-[minmax(160px,2fr)_100px_56px_100px_112px_minmax(190px,2.2fr)] gap-md px-md py-sm border-b border-divider text-label-sm font-label text-muted uppercase items-center">
               <div>Creator</div>
               <div class="text-right">Followers</div>
               <div class="text-right">Posts</div>
@@ -275,6 +278,7 @@
   <!-- Core Scripts -->
   <script src="../js/data.js"></script>
   <script src="../js/state.js"></script>
+  <script src="../js/motion.js"></script>
   <script src="../js/router.js"></script>
 
   <!-- Screen Controller -->

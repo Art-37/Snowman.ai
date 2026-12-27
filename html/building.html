@@ -16,6 +16,8 @@
   <!-- Tailwind & Theme Config -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="../js/tailwind-config.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Flip.min.js"></script>
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="../css/tokens.css">
@@ -70,7 +72,7 @@
           </div>
 
           <!-- Brief as Understood (tilted editorial slip) -->
-          <section aria-label="Brief as understood" class="bg-panel border border-divider rounded-2xl p-md lg:rotate-[0.8deg] grid grid-cols-2 gap-x-lg gap-y-xs">
+          <section id="building-brief-tags" data-flip-id="brief-tags" aria-label="Brief as understood" class="bg-panel border border-divider rounded-2xl p-md lg:rotate-[0.8deg] grid grid-cols-2 gap-x-lg gap-y-xs">
             <div class="flex flex-col">
               <span class="font-mono text-mono-sm text-muted uppercase">Goal</span>
               <span class="font-body text-body-sm text-on-surface">Beginner fitness adoption</span>
@@ -351,6 +353,7 @@
   <!-- Core Scripts -->
   <script src="../js/data.js"></script>
   <script src="../js/state.js"></script>
+  <script src="../js/motion.js"></script>
   <script src="../js/router.js"></script>
 
   <!-- Screen Controller -->

@@ -27,11 +27,11 @@ SIR.data = {
 
   stanceMessages: {
     cautious:
-      'Previewing Cautious: removes Outdoor Iron (High) and adds a low-risk beginner fitness explainer.',
+      'Cautious preview selected. This sample keeps the current creator allocation and forecasts.',
     balanced:
       'Balanced: mixes proven hostel channels with one measured outdoor training bet.',
     bold:
-      'Previewing Bold: shifts ₹1,20,000 from Campus Everyday into two high-upside strength creators.',
+      'Bold preview selected. This sample keeps the current creator allocation and forecasts.',
   },
 
   creators: [

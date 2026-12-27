@@ -6,6 +6,7 @@ window.SIR = window.SIR || {};
 SIR.screens = SIR.screens || {};
 
 SIR.screens.building = (function () {
+  const FLIP_STORAGE_KEY = 'sir:brief-tags-flip';
   let stateBtns;
   let failedBanner;
   let disagreementBox;
@@ -15,6 +16,70 @@ SIR.screens.building = (function () {
   let viewPlanBtn;
   let footerMeta;
   let timers = [];
+
+  function playBriefTagsFlip() {
+    let rawOrigin;
+    try {
+      rawOrigin = sessionStorage.getItem(FLIP_STORAGE_KEY);
+      sessionStorage.removeItem(FLIP_STORAGE_KEY);
+    } catch (error) {
+      console.warn('Could not read the brief-to-tags transition state.', error);
+      return;
+    }
+    if (
+      !rawOrigin ||
+      !window.gsap ||
+      !window.Flip ||
+      !SIR.motion.enabled()
+    ) {
+      return;
+    }
+
+    let origin;
+    try {
+      origin = JSON.parse(rawOrigin);
+    } catch (error) {
+      console.warn('Invalid brief-to-tags transition state.', error);
+      return;
+    }
+
+    if (
+      !Number.isFinite(origin.left) ||
+      !Number.isFinite(origin.top) ||
+      !Number.isFinite(origin.width) ||
+      !Number.isFinite(origin.height) ||
+      origin.width <= 0 ||
+      origin.height <= 0 ||
+      origin.viewportWidth !== window.innerWidth ||
+      origin.viewportHeight !== window.innerHeight
+    ) {
+      return;
+    }
+
+    const tags = document.getElementById('building-brief-tags');
+    if (!tags) return;
+
+    window.gsap.registerPlugin(window.Flip);
+    const destination = window.Flip.getState(tags);
+    window.gsap.set(tags, {
+      position: 'fixed',
+      left: origin.left,
+      top: origin.top,
+      width: origin.width,
+      height: origin.height,
+      margin: 0,
+      zIndex: 10000,
+    });
+    window.Flip.from(destination, {
+      duration: 0.45,
+      ease: 'power2.out',
+      onComplete() {
+        window.gsap.set(tags, {
+          clearProps: 'position,left,top,width,height,margin,zIndex,transform',
+        });
+      },
+    });
+  }
 
   function clearTimers() {
     timers.forEach((t) => clearTimeout(t));
@@ -49,6 +114,37 @@ SIR.screens.building = (function () {
     document.getElementById('intel-disagree-row').classList.toggle('bg-raised', active);
     document.getElementById('auditor-disagree-row').classList.toggle('bg-raised', active);
     disagreementBox.hidden = !active;
+  }
+
+  function revealStep(stepNum) {
+    const rows = Array.from(
+      document.querySelectorAll(
+        `#screen-building [data-step="${stepNum}"]`
+      )
+    );
+    const laneRows = rows.filter((row) => row.classList.contains('lane-row'));
+
+    rows.forEach((row) => {
+      row.classList.remove('is-waiting');
+      row
+        .querySelectorAll('.trend-line, .range-fill')
+        .forEach((el) => el.classList.remove('is-waiting'));
+    });
+
+    if (laneRows.length && window.gsap && SIR.motion.enabled()) {
+      window.gsap.timeline({
+        defaults: { duration: 0.36, ease: 'power2.out' },
+      }).fromTo(
+        laneRows,
+        { autoAlpha: 0, y: 8 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          stagger: 0.05,
+          clearProps: 'opacity,transform,visibility',
+        }
+      );
+    }
   }
 
   function applyState(mode) {
@@ -124,14 +220,7 @@ SIR.screens.building = (function () {
         timers.push(
           setTimeout(() => {
             const stepNum = idx + 1;
-            document
-              .querySelectorAll(`#screen-building [data-step="${stepNum}"]`)
-              .forEach((row) => {
-                row.classList.remove('is-waiting');
-                row
-                  .querySelectorAll('.trend-line, .range-fill')
-                  .forEach((el) => el.classList.remove('is-waiting'));
-              });
+            revealStep(stepNum);
             if (stepNum === 4) {
               highlightDisagreement(true);
             }
@@ -172,6 +261,7 @@ SIR.screens.building = (function () {
   }
 
   function init() {
+    playBriefTagsFlip();
     stateBtns = document.querySelectorAll('#screen-building .state-btn');
     failedBanner = document.getElementById('failed-banner');
     disagreementBox = document.getElementById('disagreement-box');

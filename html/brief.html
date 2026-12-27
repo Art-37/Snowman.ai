@@ -16,6 +16,8 @@
   <!-- Tailwind & Theme Config -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="../js/tailwind-config.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Flip.min.js"></script>
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="../css/tokens.css">
@@ -106,7 +108,7 @@
               <h2 class="font-headline text-headline-md text-on-surface">What we look for</h2>
               <span class="font-accent text-accent-md text-sage -rotate-2 inline-block">Live preview</span>
             </div>
-            <dl class="border-t border-b border-divider divide-y divide-divider">
+            <dl id="brief-signals" data-flip-id="brief-tags" class="border-t border-b border-divider divide-y divide-divider">
               <div class="py-sm flex items-baseline justify-between gap-md">
                 <dt class="font-mono text-mono-sm text-muted uppercase">Goal</dt>
                 <dd class="font-body text-body-sm text-on-surface text-right">Beginner fitness adoption</dd>
@@ -163,6 +165,7 @@
   <!-- Core Scripts -->
   <script src="../js/data.js"></script>
   <script src="../js/state.js"></script>
+  <script src="../js/motion.js"></script>
   <script src="../js/router.js"></script>
 
   <!-- Screen Controller -->

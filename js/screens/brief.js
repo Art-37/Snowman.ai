@@ -6,8 +6,15 @@ window.SIR = window.SIR || {};
 SIR.screens = SIR.screens || {};
 
 SIR.screens.brief = (function () {
+  const FLIP_STORAGE_KEY = 'sir:brief-tags-flip';
   let budgetInput;
   let briefTextarea;
+  let briefSignals;
+  let budgetTween = null;
+
+  function prefersReducedMotion() {
+    return !SIR.motion.enabled();
+  }
 
   function parseAmount(str) {
     const digits = String(str).replace(/[^\d]/g, '');
@@ -23,15 +30,67 @@ SIR.screens.brief = (function () {
     });
   }
 
-  function setBudget(val) {
-    budgetInput.value = val;
+  function setBudget(val, animateCount) {
+    const targetAmount = parseAmount(val);
+    const currentAmount = parseAmount(budgetInput.value);
+    if (budgetTween) {
+      budgetTween.kill();
+      budgetTween = null;
+    }
+
+    if (
+      animateCount &&
+      window.gsap &&
+      !prefersReducedMotion() &&
+      currentAmount !== null &&
+      targetAmount !== null &&
+      currentAmount !== targetAmount
+    ) {
+      const counter = { value: currentAmount };
+      budgetTween = window.gsap.to(counter, {
+        value: targetAmount,
+        duration: 0.45,
+        ease: 'power2.out',
+        snap: { value: 1 },
+        onUpdate() {
+          budgetInput.value = Math.round(counter.value).toLocaleString('en-IN');
+        },
+        onComplete() {
+          budgetInput.value = targetAmount.toLocaleString('en-IN');
+          budgetTween = null;
+        },
+      });
+    } else {
+      budgetInput.value = val;
+    }
     SIR.state.set('budget', val);
     updatePresetHighlight(val);
+  }
+
+  function saveBriefTagsOrigin() {
+    if (!window.gsap || prefersReducedMotion()) return;
+
+    const rect = briefSignals.getBoundingClientRect();
+    const origin = {
+      left: rect.left,
+      top: rect.top,
+      width: rect.width,
+      height: rect.height,
+      viewportWidth: window.innerWidth,
+      viewportHeight: window.innerHeight,
+    };
+
+    try {
+      sessionStorage.setItem(FLIP_STORAGE_KEY, JSON.stringify(origin));
+    } catch (error) {
+      console.warn('Could not save the brief-to-tags transition state.', error);
+    }
   }
 
   function init() {
     budgetInput = document.getElementById('budget-input');
     briefTextarea = document.getElementById('brief-textarea');
+    briefSignals = document.getElementById('brief-signals');
 
     // Hydrate from persisted state
     const savedBudget = SIR.state.get('budget');
@@ -58,20 +117,31 @@ SIR.screens.brief = (function () {
     document.getElementById('load-example-btn').addEventListener('click', () => {
       briefTextarea.value = SIR.data.defaultBrief;
       SIR.state.set('brief', SIR.data.defaultBrief);
-      setBudget(SIR.data.defaultBudget);
+      setBudget(SIR.data.defaultBudget, true);
     });
 
     document.querySelectorAll('#screen-brief .preset-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        setBudget(btn.getAttribute('data-preset'));
+        setBudget(btn.getAttribute('data-preset'), true);
       });
     });
 
     document.getElementById('build-plan-btn').addEventListener('click', (e) => {
       e.preventDefault();
+      saveBriefTagsOrigin();
       SIR.state.set('autoRunBuilding', true);
       SIR.router.go('building');
     });
+
+    if (window.gsap && !prefersReducedMotion()) {
+      window.gsap.from(document.querySelectorAll('#screen-brief main > div'), {
+        autoAlpha: 0,
+        duration: 0.4,
+        stagger: 0.08,
+        ease: 'power2.out',
+        clearProps: 'opacity,visibility',
+      });
+    }
   }
 
   return { init, setBudget };
