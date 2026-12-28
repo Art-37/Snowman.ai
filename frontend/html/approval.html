@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Approval — Snowman.ai</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+  <!-- Tailwind & Theme Config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../js/tailwind-config.js"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/transitions.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body data-theme="dark" data-palette="cream" class="bg-surface text-on-surface font-body antialiased selection:bg-clay selection:text-on-clay">
+  <div id="screen-approval" data-screen="approval" class="screen-view min-h-screen flex flex-col">
+
+    <!-- Slim Top Bar -->
+    <header class="border-b border-divider px-xl py-sm">
+      <div class="w-full flex flex-wrap items-center justify-between gap-sm md:gap-lg">
+        <div class="flex items-center gap-md">
+          <a href="brief.html" class="font-headline text-title-md text-on-surface tracking-tight hover:opacity-80">Snowman.ai</a>
+          <span class="text-divider" aria-hidden="true">/</span>
+          <span id="approval-campaign-name" class="font-accent text-accent-md text-ochre">Campaign review</span>
+        </div>
+
+        <nav aria-label="Campaign steps" class="flex items-center gap-xs">
+          <a href="brief.html" class="px-md py-xs text-label-md font-label text-muted hover:text-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Brief</a>
+          <span class="text-divider" aria-hidden="true">/</span>
+          <a href="plan.html" class="px-md py-xs text-label-md font-label text-muted hover:text-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Plan</a>
+          <span class="text-divider" aria-hidden="true">/</span>
+          <a href="approval.html" aria-current="page" class="px-md py-xs border-b-2 border-clay text-label-md font-label text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Approval</a>
+        </nav>
+
+        <div class="flex items-center gap-md">
+          <span role="status" class="font-mono text-mono-sm text-muted whitespace-nowrap">Current plan</span>
+        </div>
+      </div>
+    </header>
+
+    <section id="approval-unavailable" hidden aria-live="polite" class="mx-auto my-xl w-full max-w-3xl rounded-2xl border border-divider bg-panel p-xl">
+      <h1 class="font-headline text-headline-md text-on-surface">No current plan to approve</h1>
+      <p class="mt-sm font-body text-body-md text-muted">Build or update a plan first. Approval always applies to the latest brief, budget, and creator shortlist.</p>
+      <a href="plan.html" class="mt-lg inline-flex rounded-full bg-clay px-lg py-sm font-label text-label-md text-on-clay">Return to plan</a>
+    </section>
+
+    <!-- Main Content -->
+    <main id="approval-content" class="flex-1 w-full max-w-[1320px] px-xl py-xl flex flex-col gap-2xl">
+      <!-- Top Staggered Band: Hero Block (Left) + Tilted Editorial Slip (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(340px,0.9fr)] gap-2xl items-start">
+        <div class="relative bg-panel border border-divider rounded-2xl px-xl py-lg">
+          <h1 class="font-display text-display-lg text-on-surface leading-tight">Final plan<br>approval</h1>
+          <p id="approval-brief-copy" class="font-body text-body-md text-muted mt-sm">Review the current plan before recording approval.</p>
+          <span class="hidden sm:inline-block absolute -bottom-3 -right-3 bg-secondary text-on-secondary font-mono text-mono-sm px-md py-xs rounded-full">READY FOR REVIEW</span>
+        </div>
+
+        <div class="bg-panel border border-divider rounded-2xl p-lg lg:mt-sm lg:rotate-[1deg] flex flex-col gap-xs">
+          <div class="flex items-baseline justify-between gap-md">
+            <span class="font-mono text-mono-sm text-muted uppercase">Campaign</span>
+            <span id="approval-campaign-label" class="font-accent text-accent-md text-ochre">Campaign brief</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-md pt-xs border-t border-divider">
+            <span class="font-mono text-mono-sm text-muted uppercase">Average brief match</span>
+            <span id="approval-brief-fit" class="font-body text-body-sm text-sage">—</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-md pt-xs border-t border-divider">
+            <span class="font-mono text-mono-sm text-muted uppercase">Reserve</span>
+            <span id="approval-reserve" class="font-mono text-mono-sm text-on-surface tabular-nums">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lower Distributed Body -->
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(340px,0.9fr)] gap-2xl items-start">
+        <!-- Left: Oversized Figures & Hold Control -->
+        <div class="flex flex-col gap-xl">
+          <section aria-label="Plan summary" class="flex flex-col gap-lg">
+            <div class="pb-md border-b border-divider">
+              <div id="approval-spent" class="font-headline text-[44px] leading-none text-on-surface tabular-nums">—</div>
+              <div id="approval-budget-copy" class="font-body text-body-md text-muted mt-xs tabular-nums">—</div>
+            </div>
+
+            <div class="flex flex-wrap items-baseline gap-2xl pb-md border-b border-divider">
+              <div>
+                <div id="approval-creator-count" class="font-headline text-[42px] leading-none text-on-surface tabular-nums">—</div>
+                <div class="font-body text-body-sm text-muted mt-xs">creators</div>
+              </div>
+              <div>
+                <div id="approval-post-count" class="font-headline text-[42px] leading-none text-on-surface tabular-nums">—</div>
+                <div class="font-body text-body-sm text-muted mt-xs">YouTube posts</div>
+              </div>
+              <div class="flex-1 min-w-[220px]">
+                <div class="flex items-baseline justify-between gap-md">
+                  <span id="approval-views" class="font-headline text-[32px] leading-none text-sage tabular-nums">—</span>
+                  <span class="font-mono text-mono-sm text-muted tabular-nums">model point estimate</span>
+                </div>
+                <div class="font-body text-body-sm text-muted mt-xs">expected total views</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Explicit No-Spend Note -->
+          <div class="border-l-2 border-ochre pl-md py-xs">
+            <p class="font-body text-body-sm text-muted">
+              <strong class="text-on-surface font-semibold">No money is spent here.</strong> Holding records approval for this shortlist in the current browser session. No creator is contacted and no funds are disbursed automatically.
+            </p>
+          </div>
+
+          <!-- Press-and-Hold Approval Control -->
+          <section id="hold-section" class="flex flex-col gap-sm">
+            <div class="flex flex-wrap items-center justify-between gap-md">
+              <a href="plan.html" class="px-lg py-sm rounded-full border border-divider text-on-surface font-label text-label-md hover:border-clay transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">
+                Back to plan
+              </a>
+
+              <button id="approve-hold-btn" type="button" role="button" aria-describedby="hold-instructions" class="relative overflow-hidden px-xl py-md rounded-full bg-clay text-on-clay font-label text-label-md select-none cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">
+                <span id="hold-progress-fill" class="absolute inset-y-0 left-0 bg-on-clay opacity-20 pointer-events-none" style="width: 0%"></span>
+                <span id="approve-btn-label" class="relative z-10">Hold to approve</span>
+              </button>
+            </div>
+            <p id="hold-instructions" class="font-body text-body-sm text-muted text-right">
+              Press and hold for 1.5 seconds (or hold Space / Enter with keyboard focus).
+            </p>
+          </section>
+
+          <!-- Approved State -->
+          <section id="approved-state" hidden aria-live="polite" class="panel-animate border-l-2 border-sage pl-lg py-sm flex flex-col gap-md">
+            <h2 class="font-headline text-headline-md text-sage">Plan approved</h2>
+            <p id="approved-plan-copy" class="font-body text-body-md text-muted">
+              The current creator plan is locked for review; no funds have been disbursed.
+            </p>
+            <div class="flex items-center gap-md pt-xs">
+              <a href="plan.html" class="px-lg py-sm rounded-full border border-divider text-on-surface font-label text-label-md hover:border-clay transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-clay">
+                Return to plan
+              </a>
+              <button type="button" id="reset-approval-btn" class="px-md py-sm rounded-full text-label-md font-label text-muted hover:text-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-clay">
+                Reset demo state
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Locked Creator Breakdown & Next Steps (staggered lower) -->
+        <aside aria-label="Locked creator shortlist" class="lg:mt-md lg:border-l lg:border-divider lg:pl-xl flex flex-col gap-lg">
+          <section class="flex flex-col gap-sm">
+            <div class="flex items-baseline justify-between gap-sm">
+              <h2 class="font-headline text-headline-md text-on-surface">Shortlist breakdown</h2>
+              <span id="approval-shortlist-count" class="font-mono text-mono-sm text-muted">— creators</span>
+            </div>
+            <div id="approval-allocation-bar" class="w-full h-sm border border-divider rounded-full overflow-hidden flex gap-px p-px" role="img" aria-label="Budget allocation across creators"></div>
+            <ul id="approval-creator-list" class="border-t border-b border-divider divide-y divide-divider"></ul>
+          </section>
+
+          <section class="flex flex-col gap-sm">
+            <h2 class="font-mono text-mono-sm text-muted uppercase tracking-wider">What happens after you approve</h2>
+            <ol class="border-t border-b border-divider divide-y divide-divider font-body text-body-sm text-muted">
+              <li class="py-sm flex items-baseline gap-sm">
+                <span class="font-mono text-mono-sm text-clay">01</span>
+                <span id="approval-next-step-copy">Your team can prepare outreach briefs for the selected creators.</span>
+              </li>
+              <li class="py-sm flex items-baseline gap-sm">
+                <span class="font-mono text-mono-sm text-clay">02</span>
+                <span>Your team reviews and sends contracts manually — nothing goes out automatically.</span>
+              </li>
+              <li class="py-sm flex items-baseline gap-sm">
+                <span class="font-mono text-mono-sm text-clay">03</span>
+                <span id="approval-reserve-copy">Any unspent budget remains uncommitted.</span>
+              </li>
+            </ol>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Small Footer -->
+    <footer class="border-t border-divider px-xl py-sm flex items-center justify-between text-body-sm text-muted">
+      <span>Demo approval only · no money sent</span>
+      <span>Snowman.ai</span>
+    </footer>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/state.js?v=2"></script>
+  <script src="../js/router.js"></script>
+
+  <!-- Screen Controller -->
+  <script src="../js/screens/approval.js"></script>
+
+  <!-- Entry Point -->
+  <script src="../js/app.js"></script>
+</body>
+</html>

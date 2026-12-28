@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan — Snowman.ai</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+  <!-- Tailwind & Theme Config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../js/tailwind-config.js"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/transitions.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/plan.css">
+</head>
+<body data-theme="dark" data-palette="cream" class="bg-surface text-on-surface font-body antialiased selection:bg-clay selection:text-on-clay">
+  <div id="screen-plan" data-screen="plan" class="screen-view min-h-screen flex flex-col">
+
+    <!-- Slim Top Bar -->
+    <header class="border-b border-divider px-xl py-sm">
+      <div class="w-full flex flex-wrap items-center justify-between gap-sm md:gap-lg">
+        <div class="flex items-center gap-md">
+          <a href="brief.html" class="font-headline text-title-md text-on-surface tracking-tight hover:opacity-80">Snowman.ai</a>
+          <span class="text-divider" aria-hidden="true">/</span>
+          <span id="campaign-title" class="font-accent text-accent-md text-ochre">Campaign plan</span>
+        </div>
+
+        <nav aria-label="Campaign steps" class="flex items-center gap-xs">
+          <a href="brief.html" class="px-md py-xs text-label-md font-label text-muted hover:text-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Brief</a>
+          <span class="text-divider" aria-hidden="true">/</span>
+          <a href="plan.html" aria-current="page" class="px-md py-xs border-b-2 border-clay text-label-md font-label text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Plan</a>
+          <span class="text-divider" aria-hidden="true">/</span>
+          <a href="approval.html" class="px-md py-xs text-label-md font-label text-muted hover:text-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Approval</a>
+        </nav>
+
+        <div class="flex items-center gap-md">
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="font-mono text-mono-sm text-muted whitespace-nowrap">
+            <span data-design-text-token="label-sm">Live planner</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main class="plan-main">
+      <section class="plan-overview" aria-labelledby="plan-heading">
+        <div class="plan-overview-top">
+          <div>
+            <p class="plan-eyebrow">CAMPAIGN PLAN <span aria-hidden="true">/</span> PLANNED CREATOR SPEND</p>
+            <h1 id="plan-heading"><span id="planned-total-text">Loading…</span></h1>
+            <p class="plan-subtitle"><span id="budget-total-text"></span><span aria-hidden="true">·</span><span id="creator-count-text">Loading selected creators…</span><span aria-hidden="true">·</span><span id="unspent-text"></span></p>
+          </div>
+          <span class="plan-live-badge"><span aria-hidden="true"></span> LIVE PLAN</span>
+        </div>
+        <div class="plan-metrics" aria-label="Plan performance summary">
+          <div class="plan-metric plan-metric-featured">
+            <span>FORECAST VIEWS</span>
+            <strong id="expected-views-summary">—</strong>
+          </div>
+          <div class="plan-metric">
+            <span>BLENDED CPM</span>
+            <strong id="plan-cpm-summary">—</strong>
+          </div>
+        </div>
+      </section>
+
+        <!-- Before & After Summary Banner (shown after "Cut the budget to ₹6,00,000") -->
+        <section id="budget-cut-summary" hidden aria-live="polite" class="panel-animate border-l-2 border-clay pl-md py-xs flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <span id="budget-cut-copy" class="font-label text-label-md text-on-surface">Budget updated</span>
+            <p class="font-body text-body-sm text-muted tabular-nums">Trend Scout, Influencer Intel, and Campaign Auditor re-scored candidates for this budget.</p>
+          </div>
+          <button type="button" id="undo-cut-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-xs px-md py-xs rounded-full border border-divider text-on-surface font-body text-label-md hover:border-clay transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">
+            <span data-design-text-token="label-md">Undo</span>
+          </button>
+        </section>
+
+        <section class="allocation-section" aria-label="Budget allocation">
+          <div class="section-heading">
+            <div>
+              <p class="plan-eyebrow">SPEND MIX</p>
+              <h2>Budget allocation</h2>
+            </div>
+            <span id="budget-bar-caption" class="section-note">Share of total campaign budget</span>
+          </div>
+          <div id="budget-bar" class="budget-bar" role="img" aria-label="Budget allocation across creators"></div>
+          <div class="allocation-legend">
+            <span><i class="legend-dot clean-dot"></i>Passed dataset audit</span>
+            <span><i class="legend-dot flagged-dot"></i>Flagged and excluded</span>
+          </div>
+        </section>
+
+        <section class="creator-section" aria-label="Selected creators">
+          <div class="section-heading">
+            <div>
+              <p class="plan-eyebrow">SHORTLIST</p>
+              <h2>Selected creators</h2>
+            </div>
+            <span class="section-note">Select a creator for details</span>
+          </div>
+          <div id="creator-rows" class="creator-list"></div>
+        </section>
+
+        <section class="audit-section" aria-label="Campaign Auditor decisions">
+          <details id="audit-exclusions-panel">
+            <summary>
+              <span>Auditor decision log · Top rejected contenders</span>
+              <span id="audit-exclusion-count">Loading model decisions…</span>
+              <span class="audit-chevron" aria-hidden="true">⌄</span>
+            </summary>
+            <p class="font-body text-body-sm text-muted py-sm">Each plan run records the Trend Scout, Influencer Intel, and Auditor scores for the shortlisted contenders, with a reason for each rejected allocation.</p>
+            <ul id="audit-exclusions" class="audit-list"></ul>
+            <h3 class="font-label text-label-md text-on-surface pt-md">Earlier runs in this browser session</h3>
+            <div id="plan-run-history" class="audit-list"></div>
+          </details>
+        </section>
+
+        <section id="approval-cta" hidden aria-label="Continue to final approval" class="flex flex-wrap items-center justify-between gap-md rounded-2xl border border-sage/30 bg-panel px-lg py-md">
+          <div>
+            <p class="plan-eyebrow">NEXT STEP</p>
+            <h2 class="font-headline text-headline-md text-on-surface">Review and approve this plan</h2>
+            <p class="font-body text-body-sm text-muted">Check the current shortlist and budget before recording your approval.</p>
+          </div>
+          <a href="approval.html" class="inline-flex items-center justify-center rounded-full bg-clay px-lg py-sm font-label text-label-md text-on-clay hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">
+            Review and approve
+          </a>
+        </section>
+
+        <!-- Small Footer -->
+        <footer class="pt-md border-t border-divider flex flex-wrap items-center justify-between gap-md text-body-sm text-muted">
+          <span id="plan-meta">Loading live plan…</span>
+        </footer>
+    </main>
+
+      <dialog id="creator-drawer" aria-labelledby="drawer-name" class="creator-dialog">
+        <header class="flex items-start justify-between gap-md pb-md border-b border-divider">
+          <div class="flex flex-col gap-xs">
+            <h2 id="drawer-name" class="font-headline text-headline-md text-on-surface">Neha Strength Lab</h2>
+            <p id="drawer-meta" class="font-mono text-mono-sm text-muted tabular-nums">14,00,000 followers · 1 post · ₹3,00,000</p>
+            <div id="drawer-risk-badge" class="mt-xs"></div>
+          </div>
+          <button type="button" id="close-drawer-btn" aria-label="Close creator details" class="inline-flex items-center justify-center w-xl h-xl rounded-full border border-divider text-muted hover:border-clay hover:text-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <div id="drawer-body" class="creator-dialog-body">
+          <section class="flex flex-col gap-sm">
+            <h3 class="font-mono text-mono-sm text-muted uppercase tracking-wider">Performance snapshot</h3>
+            <ol id="drawer-reasons" class="list-decimal list-inside flex flex-col gap-xs font-body text-body-sm text-on-surface"></ol>
+          </section>
+
+          <section class="pt-md border-t border-divider grid grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <h3 class="font-mono text-mono-sm text-muted uppercase tracking-wider">Trust check</h3>
+              <p id="drawer-trust" class="font-body text-body-sm text-on-surface"></p>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <h3 class="font-mono text-mono-sm text-muted uppercase tracking-wider">Creator tier</h3>
+              <p id="drawer-fit" class="font-body text-body-sm text-on-surface"></p>
+            </div>
+          </section>
+
+        </div>
+      </dialog>
+
+    <section id="command-response" hidden aria-labelledby="command-response-title" class="command-response">
+      <header class="command-response-header">
+        <h2 id="command-response-title">Planner response</h2>
+        <button type="button" id="close-command-response" aria-label="Close planner response">×</button>
+      </header>
+      <div id="command-answer" class="command-answer"></div>
+    </section>
+
+    <!-- Bottom Command Bar -->
+    <div class="command-dock">
+      <form id="command-form" class="command-form">
+        <label for="command-input" class="sr-only">Ask why, or change the budget</label>
+        <div class="command-input-wrap">
+          <input id="command-input" type="text" placeholder="Ask why, or change the budget" class="w-full bg-transparent border-0 p-0 text-on-surface font-body text-body-md placeholder:text-muted focus:ring-0 focus:outline-none">
+        </div>
+        <button type="button" id="preset-cut-btn" class="command-shortcut">
+          Cut to ₹6L
+        </button>
+        <button type="submit" class="command-submit">
+          Apply
+        </button>
+      </form>
+      <p id="command-status" role="status" aria-live="polite" class="command-status"></p>
+    </div>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/state.js?v=2"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/router.js"></script>
+
+  <!-- Screen Controller -->
+  <script src="../js/screens/plan.js?v=5"></script>
+
+  <!-- Entry Point -->
+  <script src="../js/app.js"></script>
+</body>
+</html>

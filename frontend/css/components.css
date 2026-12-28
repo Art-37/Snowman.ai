@@ -1,0 +1,99 @@
+/* =========================================================
+   Snowman.ai — Shared Component Styles & Tactile Motion
+   ========================================================= */
+
+/* Fluid tactile lift on interactive buttons & pills */
+button,
+a[class*="rounded-full"] {
+  transition:
+    background-color var(--dur-state) var(--ease-state),
+    border-color var(--dur-state) var(--ease-state),
+    color var(--dur-state) var(--ease-state),
+    opacity var(--dur-state) var(--ease-state),
+    transform var(--dur-state) var(--ease-spring);
+}
+
+button:not(:disabled):hover,
+a[class*="rounded-full"]:hover {
+  transform: translateY(-1px);
+}
+
+button:not(:disabled):active,
+a[class*="rounded-full"]:active {
+  transform: scale(0.982);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+button:focus-visible,
+a[href]:focus-visible,
+summary:focus-visible {
+  outline: 2px solid rgb(var(--c-highlight));
+  outline-offset: 3px;
+}
+
+/* Smooth underline glide on header nav links */
+header nav a {
+  transition:
+    color var(--dur-state) var(--ease-state),
+    border-color var(--dur-state) var(--ease-state),
+    transform var(--dur-state) var(--ease-spring);
+}
+
+header nav a:hover {
+  transform: translateY(-1px);
+}
+
+/* Smooth progress fill inside Approval press-and-hold button */
+#hold-progress-fill {
+  transition: width 60ms linear;
+}
+
+/* Smooth hover & selection feedback on creator rows and budget bar segments */
+.creator-row {
+  transition:
+    background-color 220ms var(--ease-state),
+    opacity 260ms var(--ease-state),
+    transform 220ms var(--ease-spring);
+}
+
+.creator-row:hover {
+  transform: translateX(2px);
+}
+
+#budget-bar > button,
+#budget-bar > div {
+  transition:
+    width 460ms var(--ease-spring),
+    opacity 220ms var(--ease-state),
+    transform 220ms var(--ease-spring);
+}
+
+/* Expandable accordion chevron rotation & content reveal */
+details > summary .material-symbols-outlined {
+  transition: transform 260ms var(--ease-spring);
+}
+
+details[open] > summary .material-symbols-outlined {
+  transform: rotate(90deg);
+}
+
+details[open] > div {
+  animation: panelEnter 300ms var(--ease-spring) both;
+}
+
+/* Subtle fluid settle on inputs and textarea */
+input,
+textarea {
+  transition:
+    border-color 220ms var(--ease-state),
+    background-color 220ms var(--ease-state);
+}
+
+input:hover:not(:focus),
+textarea:hover:not(:focus) {
+  border-color: rgb(var(--c-muted) / 0.7);
+}
