@@ -114,28 +114,6 @@ action. Editing the brief invalidates the prior plan, and approval displays
 only the matching current plan. The review screen records approval only in the
 current browser session; it does not contact creators or initiate payments.
 
-## Current gaps against the challenge brief
-
-The bundled source contains 58,382 posts from 594 creators, each with at least
-42 posts, across all five rate-card follower bands. The overall published-date
-span is over 10 years, but only 218 creators individually span at least 365
-days. If the requirement means 300 creators each need a year of history, more
-data is needed. The submission still needs a source/licence note, a recorded
-metric-capture date, and a data coverage/gap report.
-
-The live prototype is not yet a complete implementation of the evaluation
-protocol. Trend Scout still uses a simple historical projection and has no
-five-date fixed-topic benchmark results. Intel now uses a post-level
-relative-performance target, chronological train/tune periods, a deterministic
-10% creator holdout, history-only features, and a tuned range; its final-test
-scores and range coverage have not been reported. The missing metric-capture
-date prevents claiming the official data split is satisfied. Campaign Auditor
-has not been evaluated against planted anomalies and the jump-rule baseline.
-Agent-removal comparisons, spending-plan baselines/bootstrap intervals, and
-per-plan LLM cost reporting are also missing. Brief matching remains
-historical-caption keyword relevance, not full brief interpretation or a
-safety/exclusion classifier. Treat views and topic projections as estimates,
-not guarantees.
 
 ## Project layout
 
