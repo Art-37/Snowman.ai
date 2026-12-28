@@ -1,0 +1,347 @@
+SPEND IT RIGHT
+PDF REPORT EVIDENCE AND GAPS
+Prepared: 2026-12-28
+
+Purpose
+-------
+This file gathers the evidence available for a report of up to six pages.
+Use it as a source sheet, not as proof of results that have not been run.
+"Not measured", "not recorded", and "not verified" below are intentional.
+The evaluation numbers in Section 4 come from a separate evaluation script;
+they are not measured live-service results.
+
+
+1. DATA, ORIGIN, LICENCE, COVERAGE, AND LIMITATIONS
+---------------------------------------------------
+Bundled post data:
+  File: model/youtube_blender_dataset.csv
+  Rows: 58,382 posts
+  Creators: 594
+  Columns: creator_id, creator_name, followers, video_id, date, caption,
+           views, likes
+  Published-date span: 2016-10-09 11:43:48 UTC through
+                       2026-12-26 15:46:12 UTC
+  Each creator has at least 42 posts. 218 creators individually span at least
+  365 days. The date span across the whole file is not the same as a year of
+  history for every creator.
+
+Creator summary data:
+  File: model/scored_creators.csv
+  Rows: 594 creator records
+  Contains follower counts and derived creator-level statistics/labels.
+
+Declared collection path and provenance:
+  model/collect_youtube.py uses the YouTube Data API v3 (video search,
+  channel metadata, uploads playlists, video metadata/statistics) and searches
+  with regionCode=IN. model/pipeline_v2.py has a comment saying the data was
+  collected on 2026-12-26. The bundled CSVs do not include a per-row
+  collection timestamp, a collection manifest, saved API responses, or an
+  independently verifiable source/licence record. Therefore 2026-12-26 is a
+  code comment/claimed snapshot date, not proof that every row's metrics were
+  captured at one instant.
+
+Licence and rights:
+  No dataset licence, creator consent record, source attribution manifest, or
+  reuse permission is bundled. YouTube API access does not by itself establish
+  that captions or other content may be redistributed under an open-data
+  licence. Confirm applicable API terms and content rights before external
+  distribution. Do not claim an open licence without evidence.
+
+Metric snapshot and the 7-day rule:
+  Views and likes appear as point-in-time values, but the CSV records only
+  publication date, not the date when those metrics were captured. The
+  Influencer Intel feature builder excludes earlier posts published less than
+  seven days before the target post. Its prediction history is therefore
+  limited to posts published at least seven days before the prediction date.
+  This guards against using very recent posts as history; it cannot establish
+  that the target views/likes were measured seven days after publication.
+  Without metric-capture timestamps, the official temporal evaluation cannot
+  be certified as leakage-free.
+
+Follower counts and rate card:
+  The current followers field in the bundled creator data determines the
+  rate-card band: <10K INR 5,000; 10K-49,999 INR 12,000; 50K-249,999
+  INR 40,000; 250K-999,999 INR 120,000; 1M+ INR 300,000. Follower count is
+  used for pricing and the mega-creator constraint, not as an Intel predictor
+  input. Its measurement date is not recorded, so it may be later than some
+  post dates. A separate most-followed-creator benchmark has not been run or
+  reported.
+
+Other known gaps:
+  No capture timestamp; no source/licence report; no documented missing-data
+  audit; and not enough year-long creator histories to support a claim that
+  all 300 required creators have a full year of data.
+
+
+2. SPLITS, SEED, AND HELD-OUT CREATORS
+--------------------------------------
+The live Influencer Intel split uses the maximum publication timestamp in the
+bundled post CSV (2026-12-26 15:46:12 UTC):
+
+  Train: target post timestamp earlier than 2026-09-05 15:46:12 UTC,
+         excluding the unseen-creator set.
+  Tune:  2026-09-05 15:46:12 UTC <= timestamp <
+         2026-10-31 15:46:12 UTC, excluding the unseen-creator set.
+  Test:  timestamp >= 2026-10-31 15:46:12 UTC.
+  Unseen creator selection: 10% of 594 = 59 creators, without replacement,
+                            NumPy default_rng seed 42.
+
+The current live code sorts creator IDs before sampling. The selected IDs and
+names are listed here so the selection is auditable:
+
+UC1Y4TzoIgy2OdBHHRZEKKuw  TechRx Zone
+UC2wCpUr6JLTQFsOUamzQwwg  Chhoti Chhoti Baatein
+UC3dMvKMQsfAwDUPPQnGyClQ  Deepika Rehan
+UC4EPQwVmIo17WTPQ87IryKA  Fooodiebyheart
+UC4NjwWy2iFjgcNCy3sY_6xg  Beyond Food Market
+UC4soI3xH56l4pP7yByWQyQw  Himani Sharma
+UC4t8rtnzjIPHakXv1CacKhQ  Prem Joshi
+UC7NQ6F8GvxHb336sEVdfsUQ  Dollar Tree Dinners
+UCA-E8GLBDkqBMJH2UK5YpgQ  Akshaj Mehta
+UCAcHeVvVgwRx7wSWw69RgYg  Anand International College of Engineering
+UCB6NgixNflYcp9f8ZyCyzGQ  Anuska Deka
+UCC82hSXrSxGlRoiY14R4g4w  Cory Armstrong Fitness
+UCD4CfTdavX5wax57bCEAGw  Pehle Health
+UCE2hIKMrB6Heg3b53NcoeLQ  Joe Delaney
+UCH9aPskONv7sraQfL-UDxNQ  Swara Singh
+UCKpVCzaHABl3h3QjX-JLS3Q  Khadija Ashraf
+UCLDVvZTCoRXODxjBXylpHBA  Cookingforgains
+UCLsmizhyQCPaVnE56CJwx8g  Move With Ray
+UCNGEIgMzgU2HOQ4iYhKYNtg  Amanda (Meixner) Rocchio
+UCO8nxUN2Jg0PxJtkwVv6FHg  Radhika Chopra
+UCOMrWdgQD2LA70eNopfOMLw  Unikk Nazz
+UCPG-kUxVpjZWFAJeCwS4cQw  Blatant Reviews
+UCPk2s5c4R_d-EUUNvFFODoA  Gohar Khan
+UCPy7lquH-aGto9D_7PgXMaQ  BeersforBreakie
+UCQVjmcvVnWnSS3Ff2vYm9EQ  Capucine Emily
+UCS3VEKQ3zcFdLhr-gieQ24g  Chadtag
+UCSRXENqAzVGS755QENTYKjg  Rainbow Villa
+UCTo2Z6l54bYINCQ2GxvWoIw  Shelly Narula
+UCUNjWvu4ifdUw6uFQuxDPOA  DSBOSSKO
+UCUv-T1OPvY63cqizoi7HVAA  ShapeX
+UCVujxjA51dkV9IkYSOXlFsA  SanatanRahasya
+UCWx1kZidwzSHoxIGA2VDN6A  Nevergym
+UCYC6Vcczj8v-Y5OgpEJTFBw  Fit Tuber
+UCa0r2QKN_CYXqUY_Is6OBDQ  Home Cook Diary
+UCb-dmKRk2JKMPnx2s-yUTlQ  Nitin Kalsotra
+UCbP-_horXzTXlxz4yfbwfLg  Harsh Reviews
+UCdTQEOUbwm-vq1N791p_CDA  MJ Kimbrough
+UCfD08FDOGbzIxCduGKkJ0Xg  bharatzkitchen HINDI
+UCfMv2UB8bWjhAKZaJMeEH3Q  Bitani's Kitchen
+UCgFItI58gEggW1-39DxjVbA  CALISTHENICS FAMILY
+UCgFWmwN3vRTNU6cpOExaMYA  SHELTECH
+UChL_g9wFFy0SbHqxSW-rzuA  Tejasvi Rajput
+UChN29ulI5DRBOmwugAXiH0g  Mr Professor (official)
+UCjWItkchum8uE6hA6ZlldnA  Her Fab Way Shorts
+UCk-l2tB1slwIVvp2knFdETQ  Pushpika
+UCkkIYBSxVBil3ancnKSj4MA  ANKIT TV
+UClfw4odT_XwEdr8S9vtaa7w  Reshmi Fit
+UCmbVPYmGb3Q4uvduxYN8UOw  Cook With Abhi
+UCneyi-aYq4VIBYIAQgWmk_w  Ranveer Allahbadia
+UCngRyL10DifSVzsvdJapzZA  Cute Sangwan Saanvi
+UCnh25pVTxQya_4IlhFgdUdA  RELICIOUS_BY_RENU
+UConQGZpDdmxwLa8qSiajmLg  victor zheng
+UCqJQKRhBP1w1PcRmIpbQZwQ  Fun2oosh Food
+UCr6lc23bVD4H1u6gc8TwOLw  Discipline Dave
+UCrq1Anu8Kqd64qnuJW8-Ttw  patiispage
+UCs7dn8b51UIjpKRDs6A-RUg  Vavya Chopra
+UCtMhW1yvUbaPfZAp5CYg2cQ  Nag Official Vlogs
+UCwZM6xzRra8bCd_VBcDE0Tg  Utpal Pandey
+UCxFW2ha7fYaXlB-LI4n5qnQ  Austin Amma
+
+These are the current live-code IDs. A separate older evaluation script also
+uses seed 42, but samples from the IDs in its sorted post CSV instead of the
+live code's sorted creator-summary file; do not assume its held-out set is
+identical without comparing the two manifests.
+
+
+3. METHOD: THREE STAGES, PLANNER, DISAGREEMENTS
+-----------------------------------------------
+This is a sequential ML/data workflow, not three generative agents debating.
+Model fitting happens at backend startup; each POST /api/plan re-scores for
+the current brief and allocates budget. Gemini is not used by that endpoint.
+
+Trend Scout:
+  Builds binary unigram/bigram caption counts. It compares the latest two
+  28-day windows and projects next-window frequency as
+  max(0, round(recent + 0.25 * (recent - previous))). It prioritizes brief
+  terms when available. It is a historical caption-frequency heuristic, not
+  live web trend data.
+
+Influencer Intel (live app):
+  HistGradientBoosting median and 10th/90th quantile regressors predict
+  log((target_post_views + 1) / (median_views_of_10_eligible_prior_posts + 1)).
+  Eligible history posts were published at least seven days before the
+  prediction date. Features include past views, likes/views engagement,
+  volatility, posting gaps, recent frequency, and statistics from prior
+  captions. Follower count is not a predictor input. Tuning-period conformal
+  padding is applied to produce a nominal 80% interval; final-test coverage
+  for this live HistGradientBoosting model has not been measured.
+
+Campaign Auditor:
+  IsolationForest anomaly scoring uses log median views, average engagement,
+  maximum engagement, and view volatility. A live flagged candidate is
+  vetoed. The saved CLEAN/FLAGGED CSV label is not the live veto. The method
+  has not been tested against a planted-anomaly set or compared quantitatively
+  with the required sudden-jump rule.
+
+Planner and disagreement resolution:
+  Intel score = 55% normalized predicted views per rupee + 20% engagement
+  percentile + 10% recent activity percentile + 15% brief/caption relevance.
+  Auditor combined score = 35% Trend Scout + 45% Intel + 20% inverse
+  normalized anomaly risk. A live Auditor flag is a hard veto; other eligible
+  candidates are ordered by combined score and allocated by deterministic
+  budget constraints. This weighted rule and veto are the disagreement
+  settlement; there is no LLM arbitration or recorded agent debate.
+  Constraints: minimum 4 creators, maximum 3 posts per creator, maximum 35%
+  of total budget per creator, and at most 2 creators with 1M+ followers.
+
+
+4. RESULTS: INFLUENCER INTEL EVALUATION THAT WAS RUN
+----------------------------------------------------
+Command: python calibrate_and_eval.py (from model directory)
+Evaluation date split uses the CSV maximum date and seed 42. The script's
+model is GradientBoostingRegressor (median/quantile), not the live app's
+HistGradientBoostingRegressor. It uses a smaller/different feature set.
+Therefore these measurements describe that evaluation-script model only and
+must not be presented as measured live-service performance.
+
+Evaluation target is the same log-relative-view target. The point baseline
+predicts zero relative change (the usual-result/10-post median). The range
+baseline is the training target's 10th-to-90th percentile interval.
+The script uses tuning-period quantile residual padding and a 1,000-draw
+creator bootstrap for MAE improvement.
+
+Seen creators, later test posts (12,547 posts):
+  Model MAE 1.0023; usual-result baseline MAE 1.0118.
+  MAE improvement 0.0094; 95% creator-bootstrap CI [0.0048, 0.0135].
+  Nominal range coverage 77.1%; mean width 2.943 target-log units.
+  Training-percentile range width 2.990.
+
+Unseen creators, later test posts, all eligible prior history (1,672 posts):
+  Model MAE 1.0461; usual-result baseline MAE 1.0664.
+  MAE improvement 0.0203; 95% creator-bootstrap CI [0.0127, 0.0293].
+  Nominal range coverage 73.7%; mean width 2.957 target-log units.
+  Training-percentile range width 2.990. Coverage is below the requested
+  75%-85% band.
+
+Unseen creators, restricted to three history posts (1,672 posts):
+  Model MAE 1.0506; usual-result baseline MAE 1.0664.
+  MAE improvement 0.0158; 95% creator-bootstrap CI [0.0084, 0.0243].
+  Range coverage 66.7%; mean width 2.492 target-log units.
+  Training-percentile range width 2.990. Coverage is below the requested
+  75%-85% band.
+
+Interpretation and missing baseline:
+  The evaluation script reports one point baseline (zero relative change)
+  and one empirical training-range baseline. If the challenge specifies a
+  second distinct point-prediction baseline, that comparison is not present
+  in this script and must be added before claiming both required baselines.
+  No 3-post result achieves the stated range-coverage band. The live model
+  needs its own final-test evaluation before these values can be attributed
+  to the web app.
+
+
+5. OTHER REQUIRED BENCHMARKS: NOT YET AVAILABLE
+------------------------------------------------
+Trend Scout:
+  No completed score against the challenge's last-month growers and random
+  choice baseline is recorded. model/pipeline_v2.py contains topic-count
+  experimentation but does not produce the required five-date comparative
+  benchmark results.
+
+Campaign Auditor:
+  No planted-anomaly catch totals or per-anomaly-type results are recorded.
+  The sudden-jump function in model/pipeline_v2.py is an experimental
+  baseline, not a completed comparison of Auditor catches against planted
+  anomalies.
+
+Spending plans:
+  No complete table of totals for all five required dates, no comparison to
+  both required spending baselines, and no agent-removal/ablation totals are
+  recorded. model/appendix_spending_plan.csv is a single reference output,
+  not this benchmark. No agent can yet be claimed to help or hurt based on
+  ablation evidence. The simple Trend Scout projection and Auditor veto are
+  plausible limitations, but their contribution has not been quantified.
+
+Language-model baseline:
+  Configured model name: gemini-3.5-flash-lite.
+  The app does not use Gemini to build the plan, so an LLM-only planning
+  baseline has not been evaluated. The manager Q&A prompt template instructs
+  it to use the provided creator dataset and current plan, invent no names or
+  numbers, answer in at most four concise sentences, avoid a table unless
+  requested, and say plainly when the data is insufficient. It includes the
+  budget, brief, plan, and a compact CSV of creator records.
+  Budget-detection prompt: "Does this message ask to change the campaign
+  budget? Return JSON ONLY: {\"new_budget\": integer or null} Message: ..."
+  No live Gemini answer transcript or baseline score is saved in the project.
+  Add real, dated prompts and unedited answers if the report needs examples;
+  do not invent sample outputs or call them measured results.
+
+
+6. ERROR ANALYSIS, COST, SPEED, AND SOFTWARE INVENTORY
+------------------------------------------------------
+Error/limitations:
+  Views and topic forecasts are estimates. Past performance does not prove
+  future performance. The source has no metric-capture date, so target labels
+  can reflect unknown measurement ages. The unseen 3-post range coverage
+  above is 66.7%, below target; the all-history unseen coverage is 73.7%,
+  also below target. The available evaluation is not the live model. Brief
+  relevance is TF-IDF historical caption similarity, not full intent,
+  audience, exclusion, or safety understanding. The Auditor is not a
+  validated brand-safety classifier. The data source/licence and capture
+  process require documentation.
+
+Language-model cost:
+  POST /api/plan does not call Gemini: direct Gemini cost for a plan request
+  is INR/USD 0. The optional /api/command route can call Gemini. Code tracks
+  process-wide token counts and estimates cost using constants of USD 0.30
+  per million input tokens and USD 2.50 per million output tokens. These
+  configured constants are not a provider invoice, are not per-plan cost,
+  and may not match the applicable current price. No actual Gemini calls or
+  live answers were measured for this report.
+
+Local speed check:
+  On one local development run, model import/startup (including data loading
+  and fitting) took 34.049 seconds. Three warm build_campaign calls took
+  0.246, 0.214, and 0.263 seconds; median 0.246 seconds. This is a small
+  single-machine code timing, not a service/load benchmark: hardware,
+  concurrency, HTTP/rendering, and production conditions were not recorded.
+  Gemini latency is not applicable to POST /api/plan and was not measured for
+  manager commands.
+
+Models and libraries found in the repository:
+  Live: scikit-learn HistGradientBoostingRegressor (median and quantiles),
+  scikit-learn IsolationForest, scikit-learn CountVectorizer and
+  TfidfVectorizer/cosine similarity, NumPy and pandas, deterministic scoring
+  and allocation, and optional Google Gemini model gemini-3.5-flash-lite.
+  Separate evaluation/legacy scripts use scikit-learn
+  GradientBoostingRegressor and evaluation baselines described above.
+  Backend: Python, FastAPI, Uvicorn, Pydantic, Google Gen AI SDK.
+  Data collection: Google API Python Client for YouTube Data API v3.
+  Frontend: HTML, CSS, JavaScript; Tailwind CSS and fonts are loaded from
+  external CDNs.
+  requirements files are not version-pinned; exact production dependency
+  versions are not recorded here.
+
+Datasets/files:
+  model/youtube_blender_dataset.csv; model/scored_creators.csv;
+  model/appendix_spending_plan.csv. No additional external benchmark dataset
+  or labeled planted-anomaly set is bundled.
+
+AI coding tool:
+  Copilot SDK in VS Code was used as the coding assistant. The exact model
+  identifier for the coding session is not recorded in this report. This is
+  separate from Gemini used by the app.
+
+Before making a final PDF:
+  1. Add a verified source, licence/terms, attribution, and metric-capture
+     timestamp statement.
+  2. Run the required five-date Trend Scout, Auditor, and spending-plan
+     benchmarks, both baselines, and agent-removal ablations.
+  3. Evaluate the live HistGradientBoosting model on the fixed final split,
+     including all-history and 3-post unseen cases and interval coverage.
+  4. Add the missing Intel baseline if required by the challenge.
+  5. Capture real Gemini baseline prompts/answers and per-command latency and
+     usage/cost if those are required; do not label them per-plan costs.
+  6. Keep the report within six pages and retain these limitations.

@@ -1,4 +1,5 @@
 import os
+import threading
 from pathlib import Path
 from typing import Any
 
@@ -6,7 +7,30 @@ from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from model import llm_agent
+_llm_agent = None
+
+
+class LazyLlmAgent:
+    """Load pandas/sklearn and fit the planning models only when they are needed."""
+
+    def __getattr__(self, name: str) -> Any:
+        global _llm_agent
+        if _llm_agent is None:
+            from model import llm_agent as loaded_agent
+            _llm_agent = loaded_agent
+        return getattr(_llm_agent, name)
+
+
+llm_agent_proxy = LazyLlmAgent()
+llm_agent = llm_agent_proxy
+
+
+def _warm_model_pipeline() -> None:
+    try:
+        llm_agent_proxy.build_campaign
+    except Exception:
+        # Startup warmup must never prevent the API or frontend from becoming ready.
+        return
 
 
 class PlanRequest(BaseModel):
@@ -86,6 +110,16 @@ def format_plan(
 
 
 app = FastAPI(title="Spend It Right API")
+
+
+@app.on_event("startup")
+def warm_model_pipeline() -> None:
+    thread = threading.Thread(
+        target=_warm_model_pipeline,
+        name="model-pipeline-warmup",
+        daemon=True,
+    )
+    thread.start()
 
 
 @app.get("/api/health")
