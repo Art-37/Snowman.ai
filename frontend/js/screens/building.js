@@ -43,11 +43,7 @@ SIR.screens.building = (function () {
 
   function showPlan(plan) {
     const colors = ['bg-sage', 'bg-ochre', 'bg-clay', 'bg-secondary', 'bg-brick'];
-    const brief = (SIR.state.get('brief') || '').trim();
     const trend = plan.trend_scout;
-    document.getElementById('campaign-title').textContent = brief
-      ? `${brief.slice(0, 64)}${brief.length > 64 ? '…' : ''}`
-      : 'Campaign plan';
     const subtitle = document.getElementById('overall-subtitle');
     subtitle.textContent =
       `The planner allocated ${formatINR(plan.total_spent)} of your ${formatINR(plan.budget)} budget across ${plan.creator_count} creators.`;

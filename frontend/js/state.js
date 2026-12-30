@@ -28,6 +28,9 @@ window.SIR = window.SIR || {};
       const raw = sessionStorage.getItem(STORAGE_KEY);
       if (!raw) return Object.assign({}, defaults);
       const values = Object.assign({}, defaults, JSON.parse(raw));
+      if (values.brief === SIR.data.exampleBrief) {
+        values.brief = defaults.brief;
+      }
       if (typeof values.budget === 'string') {
         const digits = values.budget.replace(/[^\d]/g, '');
         values.budget = digits ? Number(digits) : defaults.budget;

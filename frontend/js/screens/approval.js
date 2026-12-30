@@ -50,25 +50,9 @@ SIR.screens.approval = (function () {
       return;
     }
 
-    const brief = (SIR.state.get('brief') || '').trim();
-    const campaignName = brief
-      ? `${brief.slice(0, 64)}${brief.length > 64 ? '…' : ''}`
-      : 'Campaign review';
     const postCount = plan.creators.reduce((total, creator) => total + creator.posts, 0);
     const totalViews = Number(plan.expected_total_views) || 0;
-    const averageBriefMatch = plan.creators.reduce(
-      (total, creator) => total + Number(creator.brief_relevance || 0),
-      0
-    ) / plan.creator_count;
 
-    document.getElementById('approval-campaign-name').textContent = campaignName;
-    document.getElementById('approval-campaign-label').textContent = campaignName;
-    document.getElementById('approval-brief-fit').textContent =
-      `${(averageBriefMatch * 100).toFixed(1)}% relative to closest data match`;
-    document.getElementById('approval-brief-copy').textContent =
-      brief || 'Review the current plan before recording approval.';
-    document.getElementById('approval-reserve').textContent =
-      `${formatINR(plan.unspent)} unspent`;
     document.getElementById('approval-spent').textContent = formatINR(plan.total_spent);
     document.getElementById('approval-budget-copy').textContent =
       `of ${formatINR(plan.budget)} budget · ${formatINR(plan.unspent)} left unspent`;
@@ -162,6 +146,14 @@ SIR.screens.approval = (function () {
   }
 
   function init() {
+    if (window.gsap && window.CustomEase) {
+      window.gsap.registerPlugin(window.CustomEase);
+      window.CustomEase.create(
+        'sirApprovalEase',
+        'M0,0 C0.22,0.8 0.25,1 1,1'
+      );
+    }
+
     holdBtn = document.getElementById('approve-hold-btn');
     fill = document.getElementById('hold-progress-fill');
     label = document.getElementById('approve-btn-label');
@@ -196,6 +188,27 @@ SIR.screens.approval = (function () {
     });
 
     renderPlan();
+    const hero = document.getElementById('approval-hero');
+    const heading = document.getElementById('approval-heading');
+    const note = document.getElementById('approval-hero-note');
+    const prefersReducedMotion = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (plan && window.gsap && !prefersReducedMotion) {
+      const ease = window.CustomEase ? 'sirApprovalEase' : 'power3.out';
+      window.gsap.timeline({ defaults: { ease } })
+        .fromTo(hero, { autoAlpha: 0, y: 18, scale: 0.985 }, {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.75,
+        })
+        .fromTo([heading, note], { autoAlpha: 0, y: 10 }, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.45,
+          stagger: 0.08,
+        }, '-=0.4');
+    }
   }
 
   return { init };

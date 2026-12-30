@@ -625,11 +625,6 @@
   font-size: 10px;
 }
 
-#plan-meta {
-  color: rgb(var(--c-muted));
-  font: 10px "Spline Sans Mono", monospace;
-}
-
 #budget-cut-summary {
   padding: 12px 15px;
   border: 1px solid rgb(var(--c-clay) / 0.25);

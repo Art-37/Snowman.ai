@@ -7,6 +7,8 @@ SIR.screens = SIR.screens || {};
 
 SIR.screens.plan = (function () {
   const colors = ['bg-sage', 'bg-ochre', 'bg-clay', 'bg-secondary', 'bg-brick'];
+  if (window.gsap && window.Flip) window.gsap.registerPlugin(window.Flip);
+  if (window.gsap && window.Observer) window.gsap.registerPlugin(window.Observer);
   let plan;
   let busy = false;
   let drawerOpen = false;
@@ -77,6 +79,42 @@ SIR.screens.plan = (function () {
     if (drawerOpen && !drawer.open) drawer.showModal();
   }
 
+  function selectAdjacentCreator(direction) {
+    if (!plan || !drawerOpen || plan.creators.length < 2) return;
+    const currentIndex = Math.max(
+      0,
+      plan.creators.findIndex(
+        (creator) => creator.creator_id === SIR.state.get('selectedCreatorId')
+      )
+    );
+    const nextIndex =
+      (currentIndex + direction + plan.creators.length) % plan.creators.length;
+    SIR.state.set('selectedCreatorId', plan.creators[nextIndex].creator_id);
+    render();
+  }
+
+  function initDrawerObserver() {
+    if (!window.gsap || !window.Observer) return;
+    let lastSwipeAt = Number.NEGATIVE_INFINITY;
+    const handleSwipe = (direction) => {
+      const now = performance.now();
+      if (now - lastSwipeAt < 400) return;
+      lastSwipeAt = now;
+      selectAdjacentCreator(direction);
+    };
+    window.Observer.create({
+      target: document.getElementById('creator-drawer'),
+      type: 'touch,pointer',
+      lockAxis: true,
+      dragMinimum: 20,
+      tolerance: 70,
+      preventDefault: false,
+      ignore: 'button, a, input, textarea, select',
+      onLeft: () => handleSwipe(1),
+      onRight: () => handleSwipe(-1),
+    });
+  }
+
   function render() {
     if (!plan) return;
 
@@ -84,12 +122,14 @@ SIR.screens.plan = (function () {
     const selectedId = SIR.state.get('selectedCreatorId');
     const selected = creators.find((creator) => creator.creator_id === selectedId) || creators[0];
     const totalViews = plan.expected_total_views;
-    const brief = (SIR.state.get('brief') || '').trim();
-    const campaignTitle = brief
-      ? `${brief.slice(0, 64)}${brief.length > 64 ? '…' : ''}`
-      : 'Campaign plan';
-
-    document.getElementById('campaign-title').textContent = campaignTitle;
+    const bar = document.getElementById('budget-bar');
+    const creatorRows = document.getElementById('creator-rows');
+    const reducedMotion = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const flipTargets = [...bar.children, ...creatorRows.children];
+    const flipState = window.Flip && window.gsap && !reducedMotion && flipTargets.length
+      ? window.Flip.getState(flipTargets)
+      : null;
     document.getElementById('planned-total-text').textContent =
       formatINR(plan.total_spent);
     document.getElementById('budget-total-text').textContent =
@@ -107,25 +147,22 @@ SIR.screens.plan = (function () {
       `Budget updated to ${formatINR(plan.budget)} · was ${formatINR(previousBudget || plan.budget)}`;
     document.getElementById('budget-bar-caption').textContent =
       `Share of ${formatINR(plan.budget)} total budget`;
-    document.getElementById('plan-meta').textContent =
-      `Run ${plan.workflow.run_id.slice(0, 10)} · ${plan.workflow.shortlisted_count} shortlisted · ${plan.creator_count} allocated · ${plan.workflow.top_rejected_contenders.length} top rejections recorded`;
     document.getElementById('approval-cta').hidden = plan.creator_count < 4;
 
-    const bar = document.getElementById('budget-bar');
     bar.innerHTML = creators.map((creator, index) => {
       const percent = plan.budget ? creator.cost_INR / plan.budget * 100 : 0;
       const name = escapeHtml(creator.creator_name);
       const amount = formatINR(creator.cost_INR);
-      return `<button type="button" data-creator-id="${escapeHtml(creator.creator_id)}" title="${name}: ${amount}" aria-label="${name}, ${amount}" style="width:${percent}%" class="allocation-segment ${colors[index % colors.length]} ${selected && selected.creator_id === creator.creator_id ? 'is-selected' : ''}"></button>`;
-    }).join('') + `<div style="width:${plan.budget ? plan.unspent / plan.budget * 100 : 0}%" class="allocation-segment allocation-unspent" title="Unspent: ${formatINR(plan.unspent)}"></div>`;
+      return `<button type="button" data-creator-id="${escapeHtml(creator.creator_id)}" data-flip-id="allocation-${escapeHtml(creator.creator_id)}" title="${name}: ${amount}" aria-label="${name}, ${amount}" style="width:${percent}%" class="allocation-segment ${colors[index % colors.length]} ${selected && selected.creator_id === creator.creator_id ? 'is-selected' : ''}"></button>`;
+    }).join('') + `<div data-flip-id="budget-unspent" style="width:${plan.budget ? plan.unspent / plan.budget * 100 : 0}%" class="allocation-segment allocation-unspent" title="Unspent: ${formatINR(plan.unspent)}"></div>`;
 
     const maxViews = Math.max(1, ...creators.map((creator) => creator.predicted_views_total));
-    document.getElementById('creator-rows').innerHTML = creators.map((creator, index) => {
+    creatorRows.innerHTML = creators.map((creator, index) => {
       const name = escapeHtml(creator.creator_name);
       const isSelected = selected && selected.creator_id === creator.creator_id;
       const viewPercent = creator.predicted_views_total / maxViews * 100;
       return `
-        <div role="button" tabindex="0" data-creator-id="${escapeHtml(creator.creator_id)}" aria-pressed="${isSelected}" class="creator-card ${isSelected ? 'is-selected' : ''}">
+        <div role="button" tabindex="0" data-creator-id="${escapeHtml(creator.creator_id)}" data-flip-id="creator-${escapeHtml(creator.creator_id)}" aria-pressed="${isSelected}" class="creator-card ${isSelected ? 'is-selected' : ''}">
           <div class="creator-identity">
             <span class="creator-marker ${colors[index % colors.length]}" aria-hidden="true"></span>
             <div class="creator-name-group">
@@ -164,6 +201,15 @@ SIR.screens.plan = (function () {
         }
       });
     });
+
+    if (flipState) {
+      window.Flip.from(flipState, {
+        duration: 0.45,
+        ease: 'power2.out',
+        fade: true,
+        stagger: 0.02,
+      });
+    }
 
     const rejected = plan.top_rejected_contenders;
     document.getElementById('audit-exclusion-count').textContent =
@@ -295,6 +341,8 @@ SIR.screens.plan = (function () {
   }
 
   function init() {
+    initDrawerObserver();
+
     document.getElementById('close-drawer-btn').addEventListener('click', () => {
       drawerOpen = false;
       document.getElementById('creator-drawer').close();

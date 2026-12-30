@@ -50,6 +50,7 @@ SIR.screens.brief = (function () {
   function init() {
     budgetInput = document.getElementById('budget-input');
     briefTextarea = document.getElementById('brief-textarea');
+    const briefError = document.getElementById('brief-error');
 
     // Hydrate from persisted state
     const savedBudget = SIR.state.get('budget');
@@ -71,12 +72,16 @@ SIR.screens.brief = (function () {
 
     briefTextarea.addEventListener('input', () => {
       setBrief(briefTextarea.value);
+      briefError.hidden = Boolean(briefTextarea.value.trim());
+      briefTextarea.setAttribute('aria-invalid', String(!briefError.hidden));
     });
 
     document.getElementById('load-example-btn').addEventListener('click', () => {
-      briefTextarea.value = SIR.data.defaultBrief;
-      setBrief(SIR.data.defaultBrief);
+      briefTextarea.value = SIR.data.exampleBrief;
+      setBrief(SIR.data.exampleBrief);
       setBudget(SIR.data.defaultBudget);
+      briefError.hidden = true;
+      briefTextarea.setAttribute('aria-invalid', 'false');
     });
 
     document.querySelectorAll('#screen-brief .preset-btn').forEach((btn) => {
@@ -87,6 +92,14 @@ SIR.screens.brief = (function () {
 
     document.getElementById('build-plan-btn').addEventListener('click', (e) => {
       e.preventDefault();
+      if (!briefTextarea.value.trim()) {
+        briefError.hidden = false;
+        briefTextarea.setAttribute('aria-invalid', 'true');
+        briefTextarea.focus();
+        return;
+      }
+      briefError.hidden = true;
+      briefTextarea.setAttribute('aria-invalid', 'false');
       SIR.state.set('autoRunBuilding', true);
       SIR.router.go('building');
     });
