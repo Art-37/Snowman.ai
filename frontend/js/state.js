@@ -11,6 +11,7 @@ window.SIR = window.SIR || {};
   const defaults = {
     budget: SIR.data.defaultBudget,
     brief: SIR.data.defaultBrief,
+    briefSource: null,
     selectedCreatorId: null,
     isCutMode: false,
     stance: 'balanced',
@@ -28,7 +29,10 @@ window.SIR = window.SIR || {};
       const raw = sessionStorage.getItem(STORAGE_KEY);
       if (!raw) return Object.assign({}, defaults);
       const values = Object.assign({}, defaults, JSON.parse(raw));
-      if (values.brief === SIR.data.exampleBrief) {
+      if (
+        values.brief === SIR.data.exampleBrief &&
+        values.briefSource !== 'example'
+      ) {
         values.brief = defaults.brief;
       }
       if (typeof values.budget === 'string') {

@@ -37,7 +37,7 @@ SIR.screens.brief = (function () {
     updatePresetHighlight(amount);
   }
 
-  function setBrief(value) {
+  function setBrief(value, source = 'custom') {
     if (SIR.state.get('brief') !== value) {
       SIR.state.set('plan', null);
       SIR.state.set('planBrief', null);
@@ -45,6 +45,7 @@ SIR.screens.brief = (function () {
       SIR.state.set('isApproved', false);
     }
     SIR.state.set('brief', value);
+    SIR.state.set('briefSource', source);
   }
 
   function init() {
@@ -78,7 +79,7 @@ SIR.screens.brief = (function () {
 
     document.getElementById('load-example-btn').addEventListener('click', () => {
       briefTextarea.value = SIR.data.exampleBrief;
-      setBrief(SIR.data.exampleBrief);
+      setBrief(SIR.data.exampleBrief, 'example');
       setBudget(SIR.data.defaultBudget);
       briefError.hidden = true;
       briefTextarea.setAttribute('aria-invalid', 'false');
