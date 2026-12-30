@@ -1,9 +1,8 @@
 .approval-hero {
   display: grid;
-  width: min(100%, 900px);
+  width: 100%;
   min-height: 164px;
-  margin-inline: auto;
-  place-items: center;
+  justify-items: start;
   overflow: hidden;
   padding: clamp(24px, 5vw, 48px);
   border: 1px solid rgb(var(--c-divider));
@@ -11,13 +10,13 @@
   background:
     radial-gradient(circle at 92% 50%, rgb(var(--c-clay) / 0.1), transparent 28%),
     rgb(var(--c-panel));
-  text-align: center;
+  text-align: left;
 }
 
 .approval-hero-copy {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
 }
 
@@ -42,7 +41,7 @@
   display: block;
   width: 64px;
   height: 3px;
-  margin: 12px auto 0;
+  margin: 12px 0 0;
   border-radius: 9999px;
   background: rgb(var(--c-clay));
   content: "";
