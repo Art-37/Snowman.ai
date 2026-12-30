@@ -6,6 +6,9 @@
   <title>Building your plan — Snowman.ai</title>
 
   <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;display=swap" rel="stylesheet">
@@ -20,7 +23,7 @@
   <!-- Stylesheets -->
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/transitions.css">
+  <link rel="stylesheet" href="../css/transitions.css?v=3">
   <link rel="stylesheet" href="../css/components.css">
 </head>
 <body data-theme="dark" data-palette="warm-gray" class="bg-surface text-on-surface font-body antialiased selection:bg-clay selection:text-on-clay">
@@ -35,9 +38,7 @@
 
         <nav aria-label="Campaign steps" class="flex items-center gap-xs">
           <a href="brief.html" class="px-md py-xs text-label-md font-label text-muted hover:text-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Brief</a>
-          <span class="text-divider" aria-hidden="true">/</span>
           <a href="plan.html" aria-current="page" class="px-md py-xs border-b-2 border-clay text-label-md font-label text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Plan</a>
-          <span class="text-divider" aria-hidden="true">/</span>
           <a href="approval.html" class="px-md py-xs text-label-md font-label text-muted hover:text-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Approval</a>
         </nav>
 
@@ -50,7 +51,6 @@
     <!-- Main Content -->
     <main class="flex-1 w-full max-w-[1360px] px-xl py-lg flex flex-col gap-lg">
 
-      <!-- Top Staggered Band: Hero Block (Left) + State Controls & Tilted Brief Slip (Right) -->
       <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(380px,1fr)] gap-xl items-start">
         <div class="relative bg-panel border border-divider rounded-2xl px-xl py-lg">
           <h1 class="font-display text-display-lg text-on-surface leading-tight">Building your<br>plan</h1>
@@ -59,7 +59,6 @@
         </div>
 
         <div class="flex flex-col gap-md">
-          <!-- Brief as Understood (tilted editorial slip) -->
           <section aria-label="Brief as understood" class="bg-panel border border-divider rounded-2xl p-md lg:rotate-[0.8deg] grid grid-cols-2 gap-x-lg gap-y-xs">
             <div class="flex flex-col">
               <span class="font-mono text-mono-sm text-muted uppercase">Goal</span>
@@ -204,10 +203,10 @@
   <script src="../js/data.js?v=2"></script>
   <script src="../js/state.js?v=3"></script>
   <script src="../js/api.js"></script>
-  <script src="../js/router.js"></script>
+  <script src="../js/router.js?v=3"></script>
 
   <!-- Screen Controller -->
-  <script src="../js/screens/building.js?v=3"></script>
+  <script src="../js/screens/building.js?v=6"></script>
 
   <!-- Entry Point -->
   <script src="../js/app.js"></script>

@@ -6,6 +6,12 @@
   <title>Approval — Snowman.ai</title>
 
   <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;display=swap" rel="stylesheet">
@@ -21,7 +27,7 @@
   <!-- Stylesheets -->
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/transitions.css">
+  <link rel="stylesheet" href="../css/transitions.css?v=3">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/approval.css">
 </head>
@@ -37,9 +43,7 @@
 
         <nav aria-label="Campaign steps" class="flex items-center gap-xs">
           <a href="brief.html" class="px-md py-xs text-label-md font-label text-muted hover:text-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Brief</a>
-          <span class="text-divider" aria-hidden="true">/</span>
           <a href="plan.html" class="px-md py-xs text-label-md font-label text-muted hover:text-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Plan</a>
-          <span class="text-divider" aria-hidden="true">/</span>
           <a href="approval.html" aria-current="page" class="px-md py-xs border-b-2 border-clay text-label-md font-label text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">Approval</a>
         </nav>
 
@@ -176,7 +180,7 @@
   <!-- Core Scripts -->
   <script src="../js/data.js?v=2"></script>
   <script src="../js/state.js?v=3"></script>
-  <script src="../js/router.js"></script>
+  <script src="../js/router.js?v=3"></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js"></script>

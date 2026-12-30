@@ -234,7 +234,6 @@ SIR.screens.plan = (function () {
             Run ${escapeHtml(run.run_id.slice(0, 10))} · ${escapeHtml(new Date(run.generated_at).toLocaleString())}
             · ${formatINR(run.budget)} · ${run.creator_count} allocated
           </summary>
-          <p class="font-body text-body-sm text-muted py-sm">Brief: ${escapeHtml(run.brief || 'No brief provided')}</p>
           <ul class="audit-list">
             ${(run.top_rejected_contenders || []).map((creator, index) => `
               <li class="py-sm border-b border-divider">

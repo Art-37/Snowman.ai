@@ -161,7 +161,7 @@ window.SIR = window.SIR || {};
 
       setTimeout(() => {
         window.location.href = targetUrl;
-      }, 170);
+      }, 100);
     },
 
     current() {

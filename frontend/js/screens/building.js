@@ -41,6 +41,13 @@ SIR.screens.building = (function () {
     viewPlanButton.tabIndex = disabled ? -1 : 0;
   }
 
+  function renderBriefSnapshot() {
+    const briefSnapshot = document.getElementById('brief-snapshot');
+    if (briefSnapshot) {
+      briefSnapshot.textContent = SIR.state.get('brief') || '';
+    }
+  }
+
   function showPlan(plan) {
     const colors = ['bg-sage', 'bg-ochre', 'bg-clay', 'bg-secondary', 'bg-brick'];
     const trend = plan.trend_scout;
@@ -175,7 +182,7 @@ SIR.screens.building = (function () {
     document.getElementById('disagreement-box').hidden = true;
     document.querySelector('[aria-label="Brief as understood"]').innerHTML =
       '<span class="font-mono text-mono-sm text-muted uppercase">Campaign brief</span><p id="brief-snapshot" class="font-body text-body-sm text-on-surface col-span-2"></p>';
-    document.getElementById('brief-snapshot').textContent = SIR.state.get('brief');
+    renderBriefSnapshot();
     document.getElementById('view-plan-btn').addEventListener('click', (event) => {
       if (busy || !SIR.state.get('plan')) event.preventDefault();
     });
@@ -183,6 +190,7 @@ SIR.screens.building = (function () {
   }
 
   function onEnter() {
+    renderBriefSnapshot();
     const savedPlan = SIR.state.get('plan');
     const budget = Number(SIR.state.get('budget')) || SIR.data.defaultBudget;
     const brief = SIR.state.get('brief') || '';

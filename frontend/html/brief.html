@@ -6,6 +6,9 @@
   <title>Brief — Snowman.ai</title>
 
   <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;display=swap" rel="stylesheet">
@@ -20,7 +23,7 @@
   <!-- Stylesheets -->
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/transitions.css">
+  <link rel="stylesheet" href="../css/transitions.css?v=3">
   <link rel="stylesheet" href="../css/components.css">
 </head>
 <body data-theme="dark" class="bg-surface text-on-surface font-body antialiased selection:bg-clay selection:text-on-clay">
@@ -127,9 +130,9 @@
           </section>
 
           <div class="pt-sm flex items-center justify-end">
-            <a href="building.html" id="build-plan-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 px-xl py-md rounded-full bg-clay text-on-clay font-label text-label-md hover:opacity-90 transition-opacity duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">
+            <button type="button" id="build-plan-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 px-xl py-md rounded-full border-0 bg-clay text-on-clay font-label text-label-md hover:opacity-90 transition-opacity duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay">
               Build plan
-            </a>
+            </button>
           </div>
         </aside>
       </div>
@@ -145,10 +148,10 @@
   <!-- Core Scripts -->
   <script src="../js/data.js?v=2"></script>
   <script src="../js/state.js?v=3"></script>
-  <script src="../js/router.js"></script>
+  <script src="../js/router.js?v=3"></script>
 
   <!-- Screen Controller -->
-  <script src="../js/screens/brief.js"></script>
+  <script src="../js/screens/brief.js?v=2"></script>
 
   <!-- Entry Point -->
   <script src="../js/app.js"></script>

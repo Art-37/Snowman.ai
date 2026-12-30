@@ -32,11 +32,11 @@
 }
 
 ::view-transition-old(root) {
-  animation: pagePopOut 300ms cubic-bezier(0.4, 0, 1, 1) both;
+  animation: pagePopOut 130ms cubic-bezier(0.4, 0, 1, 1) both;
 }
 
 ::view-transition-new(root) {
-  animation: pagePopIn 420ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  animation: pagePopIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 #screen-brief > header,
@@ -48,14 +48,14 @@
 }
 
 ::view-transition-group(page-header) {
-  animation-duration: 420ms;
-  animation-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1);
+  animation-duration: 200ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 ::view-transition-old(page-header),
 ::view-transition-new(page-header) {
-  animation-duration: 420ms;
-  animation-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1);
+  animation-duration: 200ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Fallback screen state classes (for browsers without cross-doc VT) */
@@ -73,11 +73,11 @@
 }
 
 .screen-view.is-active {
-  animation: pagePopIn 420ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  animation: pagePopIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .screen-view.is-exiting {
-  animation: pagePopOut 150ms cubic-bezier(0.4, 0, 1, 1) both;
+  animation: pagePopOut 100ms cubic-bezier(0.4, 0, 1, 1) both;
   pointer-events: none;
 }
 
